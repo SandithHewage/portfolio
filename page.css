@@ -27,7 +27,9 @@ nav .reach,nav .hint{letter-spacing:var(--ls-meta)}
 @media (max-width:759px){
   nav{font-size:1.25rem}
   nav .row{position:relative}
-  nav .reach{position:absolute;left:0;bottom:calc(100% + var(--s2));margin-left:0}   /* buttons open upward, clear of Next */
+  nav .reach{position:absolute;left:100%;margin-left:1.25rem}
+  footer{white-space:nowrap;transition:opacity .18s ease}
+  nav.contact-open~footer{opacity:0;pointer-events:none}   /* the two buttons need the whole line */
 }
 /* the name, with its exponent. The hidden copy reserves the bold width so the exponent never shifts on hover */
 .name{display:inline-flex;align-items:flex-start;gap:var(--s4)}

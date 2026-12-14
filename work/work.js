@@ -71,13 +71,27 @@ let moved=false;
 const mouse=[-1e4,-1e4],hov=new Float32Array(N),box=new Float32Array(N*4);let lastField=-1,seen=-1;
 const canHover=matchMedia('(hover: hover)').matches;   // a tap must not leave a card stuck in its hover state
 addEventListener('pointermove',e=>{mouse[0]=ripples||local?e.clientX:e.pageX;mouse[1]=ripples||local?e.clientY:e.pageY;if(hov.some(v=>v>0))moved=true;if(still)draw(0);},{passive:true});
+// phones have no cursor: the light travels as you scroll, tilt or drag a finger, and every card catches it
+if(!canHover&&!still){
+  let tilt=[0,0],finger=null,base;
+  const light=()=>{const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),
+      x=finger?finger[0]:innerWidth*(.1+.8*p+tilt[0]*.6), y=finger?finger[1]:innerHeight*(.2+.55*p+tilt[1]*.35), page=!(ripples||local);
+    mouse[0]=x+(page?scrollX:0);mouse[1]=y+(page?scrollY:0);moved=true;};
+  addEventListener('scroll',light,{passive:true});addEventListener('resize',light);
+  ['touchstart','touchmove'].forEach(k=>addEventListener(k,e=>{finger=[e.touches[0].clientX,e.touches[0].clientY];light();},{passive:true}));
+  ['touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{finger=null;light();},{passive:true}));
+  addEventListener('deviceorientation',e=>{if(e.gamma===null)return;base??={g:e.gamma,b:e.beta};
+    base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;
+    tilt=[Math.max(-1,Math.min(1,(e.gamma-base.g)/20)),Math.max(-1,Math.min(1,(e.beta-base.b)/20))];light();});
+  light();
+}
 const draw=ms=>{
   // only redraw when something changed: new ripples, a hover easing, or the cards moving
   let dirty=lastField<0||moved;moved=false;
   if(lastField<0||(ripples&&ripples.frame!==seen)){paint();lastField=ms;seen=ripples&&ripples.frame;dirty=true;}
   const o=local&&canvas.getBoundingClientRect();
   cards.forEach((c,i)=>{const b=c.getBoundingClientRect(),sx=o?-o.left:ripples?0:scrollX,sy=o?-o.top:ripples?0:scrollY;[(b.left+sx)*D,(b.top+sy)*D,b.width*D,b.height*D].forEach((v,j)=>{if(box[i*4+j]!==Math.fround(v)){box[i*4+j]=v;dirty=true;}});
-    const to=canHover&&c.matches(':hover')?1:0;if(Math.abs(to-hov[i])>.002){hov[i]=still?to:hov[i]+(to-hov[i])*.35;dirty=true;}});
+    const to=canHover?(c.matches(':hover')?1:0):(still?0:2.2);if(Math.abs(to-hov[i])>.002){hov[i]=still?to:hov[i]+(to-hov[i])*.35;dirty=true;}});
   if(dirty){
   gl.uniform2f(uR,canvas.width,canvas.height);gl.uniform2f(uM,(mouse[0]-(o?o.left:0))*D,(mouse[1]-(o?o.top:0))*D);gl.uniform1f(uD,D);gl.uniform4fv(uC,box);gl.uniform1fv(uH,hov);
   gl.drawArrays(gl.TRIANGLES,0,3);}

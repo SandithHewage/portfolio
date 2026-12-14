@@ -68,3 +68,4 @@
   @media (max-width:759px){.reach{margin-left:.75rem;gap:.375rem} nav .reach a{font-size:.875rem;padding-inline:.625rem} nav .reach .hint{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 nav .reach a:focus-visible{outline:.125rem solid var(--ink);outline-offset:var(--s1);border-radius:.5rem}
+  @media (max-width:359px){nav .reach a{font-size:.75rem;padding-inline:.5rem} nav .reach .ic,nav .reach .icw{display:none}}   /* very narrow phones: text only, so Email stays on screen */

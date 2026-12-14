@@ -14,7 +14,7 @@ html:has(body.work){overscroll-behavior:none}   /* no rubber-band bounce: the ca
   opacity:0;transition:opacity .15s ease}   /* a plain fade: quick to leave, soft to arrive, fine to repeat */
 .card:hover p,.card:focus-visible p,.card:focus-within p{opacity:1;transition-duration:.45s}
 /* a card with a case study: the title's link covers the whole card */
-.card{position:relative}
+.card{position:relative;-webkit-tap-highlight-color:transparent}
 .cardlink::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .cardlink{outline:none;border-radius:inherit}
 .card:has(.cardlink:focus-visible),.card:focus-visible{outline:.0625rem solid var(--ink);outline-offset:var(--s1)}
@@ -84,3 +84,18 @@ html:has(body.work){overscroll-behavior:none}   /* no rubber-band bounce: the ca
 @media (prefers-reduced-motion:reduce){.spec .measures rect{animation:none!important}}
 /* touch screens: the screens are always .on, and the phone's tilt drives --x and --y */
 @media (hover:none){.card.on .stack{transform:rotateX(calc(3deg - var(--y) * 10deg)) rotateY(calc(-5deg + var(--x) * 18deg));transition-duration:.15s}}
+/* parallax: the front screen travels further than the two behind it, which drift the other way */
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .card.on .stack img{translate:calc(var(--x) * -.5rem) calc(var(--y) * -.35rem);transition:translate .15s linear,filter .3s,opacity .3s,transform .5s}
+  .card.on .stack .m{translate:calc(var(--x) * .8rem) calc(var(--y) * .7rem)}
+}
+/* touch screens: a tap presses the whole card in, not just its title */
+@media (hover:none){
+  .card,.cardlink{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  .card{transition:transform .2s var(--ease-out)}
+  .card:active{transform:scale(.965)}
+}
+@media (max-width:759px){.card p{font-size:.75rem;white-space:normal;text-wrap:balance}}
+/* phones: leave the two-line captions their own room under the pictures */
+@media (max-width:759px){.peek{inset:21% 0 calc(1.25rem + 2.75rem)}}
+@media (max-width:359px){.peek{inset:25% 0 calc(1.25rem + 2.75rem)}}

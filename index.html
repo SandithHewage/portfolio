@@ -21,7 +21,7 @@
 <link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mono.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=26">
-<link rel="stylesheet" href="/contact.css?v=29">
+<link rel="stylesheet" href="/contact.css?v=30">
 <style>
   /* VOICE: bare, quiet, precise. IDEA: a concrete room with one live animal in it.
      PICTURE: Mazzy, a Holland lop, rendered only in characters. COLOUR: bone, ink, one grey for small text.
@@ -56,7 +56,7 @@
   footer{position:fixed;right:var(--edge);bottom:calc(var(--edge) + .4375rem);z-index:2;text-align:right}
   /* wide screens: the role sits top-right with its capitals top-aligned to the name; phones keep it under the tagline */
   @media (min-width:760px){.role{position:fixed;right:var(--edge);top:calc(var(--edge) + var(--fs-l) * .187 - .29rem)}}
-  @media (max-width:759px){nav a.nl>span::after{display:none} nav a.nl>span{transform:none!important} nav .reach{translate:0 -.375rem}}   /* phones: no index numbers, and the word doesn't slide, so the buttons keep their space */
+  @media (max-width:759px){nav a.nl>span::after{display:none} nav a.nl>span{transform:none!important}}   /* phones: no index numbers, and the word doesn't slide, so the buttons keep their space */
   @media (max-width:359px){nav .reach a{font-size:.75rem;padding-inline:.5rem} nav .reach .ic,nav .reach .icw{display:none}}   /* very narrow phones: text only, so Email stays on screen */
   /* arrival: each word climbs from well below its line, barely there, and darkens as it settles; one word after another
      (reduced motion switches this off above) */
@@ -460,7 +460,12 @@ rigFrame(REST_POSE,0,0);
 
 /* ---------- input ---------- */
 addEventListener('pointermove',e=>{Object.assign(mouse,{x:e.clientX,y:e.clientY,lastMove:performance.now()/1000,inside:true});},{passive:true});
-document.addEventListener('pointerleave',()=>{mouse.inside=false;});
+document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')mouse.inside=false;});
+// touch screens: she looks where you tap, holds it for a few seconds, then goes back to her own business
+let tapDone;
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('nav,button'))return;
+  Object.assign(mouse,{x:e.clientX,y:e.clientY,lastMove:performance.now()/1000,inside:true});
+  clearTimeout(tapDone);tapDone=setTimeout(()=>{mouse.inside=false;},4000);},{passive:true});
 let spin=0,spinV=0,spinRest=0,spinFree=false,drag=null;
 addEventListener('pointerdown',e=>{if(e.target.closest('nav,button'))return;
   if(pet>.5){
