@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4E3E0">
+<title>Scabs Size Assistant: UX Case Study · Sandith Hewage</title>
+<meta name="description" content="UX case study: a sizing assistant for Scabs, a Los Angeles brand I co-founded. It reads each jacket’s real measurements and recommends a size.">
+<link rel="canonical" href="https://sandith.com/work/scabs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sandith Hewage">
+<meta property="og:url" content="https://sandith.com/work/scabs/">
+<meta property="og:title" content="Scabs Size Assistant: UX Case Study · Sandith Hewage">
+<meta property="og:description" content="UX case study: a sizing assistant for Scabs, a Los Angeles brand I co-founded. It reads each jacket’s real measurements and recommends a size.">
+<meta property="og:image" content="https://sandith.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sandith Hewage, UX designer">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/analytics.js?v=2" async></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mono.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=26">
+<link rel="stylesheet" href="/contact.css?v=29">
+<link rel="stylesheet" href="/page.css?v=33">
+<link rel="stylesheet" href="/work/crossed-paths/case.css?v=67">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Scabs Size Assistant: UX case study","description":"UX case study: a sizing assistant for Scabs, a Los Angeles brand I co-founded. It reads each jacket’s real measurements and recommends a size.","url":"https://sandith.com/work/scabs/","mainEntityOfPage":"https://sandith.com/work/scabs/","image":[{"@type":"ImageObject","contentUrl":"https://sandith.com/work/scabs/images/size-chart.webp","caption":"Size chart in inches for sizes S, M and L, listing chest, shoulder, length and sleeve, with a link to the size assistant"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/scabs/images/v1-measurements.webp","caption":"First size calculator asking for height and weight, with an imperial or metric switch"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/scabs/images/v1-body-type.webp","caption":"Body type step with Slim, Regular, Athletic and Broad options"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/scabs/images/v1-result.webp","caption":"Result screen showing recommended size M, with Select size and Back buttons"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/scabs/images/cafe-racer.webp","caption":"Black Evan Café Racer jacket with a snap collar and silver zips, seen from the front"}],"author":{"@type":"Person","@id":"https://sandith.com/#person","name":"Sandith Hewage","url":"https://sandith.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sandith.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://sandith.com/work/"},{"@type":"ListItem","position":3,"name":"Scabs Size Assistant","item":"https://sandith.com/work/scabs/"}]}]}</script>
+</head>
+<body class="case">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="name" href="/"><span class="who" data-t="Sandith Hewage">Sandith Hewage</span><sup>return to home</sup></a><a class="section" href="/work/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 1.6L1.6 4.6L4.6 7.6M1.6 4.6H7.6a2.9 2.9 0 0 1 0 5.8H5.6"/></svg><span data-t="Work">Work</span></a></header>
+<main id="content" tabindex="-1">
+  <article>
+    <div class="masthead"><h1>Scabs Size Assistant</h1><span class="chip">Shipped</span></div>
+    <p class="tagline">Helping you find the right size</p>
+    <div class="walkthrough card"><canvas id="glass" data-local aria-hidden="true"></canvas><div class="pill" role="group" aria-label="Preview mode"><button type="button" data-mode="standard" aria-pressed="true">Standard</button><button type="button" data-mode="advanced" aria-pressed="false">Advanced</button></div><iframe class="preview" src="/work/scabs/preview/index.html?v=11" title="Scabs Size Assistant, a walkthrough with demo measurements" tabindex="-1"></iframe><button type="button" class="hold" aria-label="Pause walkthrough"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M4 2.5v7M8 2.5v7"/><path class="i-play" d="M3.5 2.2v7.6L10 6z"/></svg></button></div>
+    <nav class="tabs long" aria-label="Case study sections">
+      <a href="#the-problem" data-t="The Problem">The Problem</a>
+      <a href="#first-fix" data-t="First Fix">First Fix</a>
+      <a href="#why-it-wasnt-enough" data-t="Why It Wasn’t Enough">Why It Wasn’t Enough</a>
+      <a href="#version-two" data-t="Version Two">Version Two</a>
+      <a href="#where-i-drew-the-line" data-t="Where I Drew the Line">Where I Drew the Line</a>
+      <a href="#what-id-do-differently" data-t="What I’d Do Differently">What I’d Do Differently</a>
+    </nav>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>Running an online store means getting DMs about sizing. Customers kept asking the same question: which size should I get? I was getting four or five of these a week.</p>
+      <p>When a drop is selling out, nobody wants to sit there comparing their chest to a chart. If I didn’t answer in time, some of them just didn’t buy.</p>
+      <figure class="shot chart"><div class="glaze"><img src="/work/scabs/images/size-chart.webp" width="639" height="720" alt="Size chart in inches for sizes S, M and L, listing chest, shoulder, length and sleeve, with a link to the size assistant" loading="lazy" decoding="async"></div><figcaption>The size chart on the product page</figcaption></figure>
+      <p>I co-founded Scabs, a Los Angeles nightlife brand, with two partners. I design and build the store, so this one was on me.</p>
+    </section>
+
+    <section id="first-fix">
+      <h2>First Fix</h2>
+      <p>I looked at what other stores were doing, built a size calculator under the chart, and tested it with users.</p>
+      <figure class="v1">
+        <div>
+          <div class="glaze"><img src="/work/scabs/images/v1-measurements.webp" width="640" height="606" alt="First size calculator asking for height and weight, with an imperial or metric switch" loading="lazy" decoding="async"></div>
+          <div class="glaze"><img src="/work/scabs/images/v1-body-type.webp" width="640" height="606" alt="Body type step with Slim, Regular, Athletic and Broad options" loading="lazy" decoding="async"></div>
+          <div class="glaze"><img src="/work/scabs/images/v1-result.webp" width="640" height="606" alt="Result screen showing recommended size M, with Select size and Back buttons" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption>The first calculator: measurements, body type, size</figcaption>
+      </figure>
+    </section>
+
+    <section id="why-it-wasnt-enough">
+      <h2>Why It Wasn’t Enough</h2>
+      <p>People still messaged me. Sometimes the size it gave them didn’t seem right.</p>
+      <p>I had also tuned it by hand, one garment at a time. Every new drop meant doing that again, and we couldn’t keep that up as a small brand.</p>
+    </section>
+
+    <section id="version-two">
+      <h2>Version Two</h2>
+      <p>You give it your height, weight, build and how you like things to fit. It reads the jacket’s actual measurements and tells you which size to get, how it’ll fit in the chest, shoulders, length and sleeves, and what to do if you’re between two.</p>
+      <p>For a new drop, I upload the spec sheet and it works the same day. Since it went in, the sizing questions have stopped.</p>
+      <figure class="shot"><div class="glaze"><img src="/work/scabs/images/cafe-racer.webp" width="640" height="800" alt="Black Evan Café Racer jacket with a snap collar and silver zips, seen from the front" loading="lazy" decoding="async"></div><figcaption>The Evan Café Racer, the jacket in the walkthrough</figcaption></figure>
+      <p>It runs on the Claude API. The widget sends its numbers to a small server function on Cloudflare, so the API key never reaches the browser. I went with Claude Haiku because it’s fast and cheap, and it has a small job. The code picks the size. Haiku only has to explain why in a couple of sentences.</p>
+      <p>I don’t just trust what it writes. It’s told to stick to the numbers it was given and never to judge anyone’s body. In Advanced mode, every reply gets checked for length, how it opens and words like “perfect.” If it fails, it gets one more try, and after that a plain backup sentence is used.</p>
+    </section>
+
+    <section id="where-i-drew-the-line">
+      <h2>Where I Drew the Line</h2>
+      <p>Language models are good at explaining a fit and unreliable at the sizing math, like working out how much room a jacket leaves in your chest, so code does that part. If the API fails, you still get a size. Nobody should hit a dead end at checkout.</p>
+      <p>I capped what it can spend, I don’t store personal data, and shoppers are told they’re talking to AI. It says “recommended,” never “perfect fit.” If a tool promises too much, people stop trusting it the first time it’s wrong.</p>
+    </section>
+
+    <section id="what-id-do-differently">
+      <h2>What I’d Do Differently</h2>
+      <p>The questions stopped, but that doesn’t tell me the jackets fit. Someone can get a size, buy it, find it a bit off and never message me. I’d ask what they kept and what they exchanged, and check that against what the tool told them. I’d store the sizes and leave their measurements out of it.</p>
+      <p>I’d also ask about a jacket they already own much earlier. Height and weight are a guess at someone’s chest. A jacket that fits them is better evidence, and right now it’s tucked away in Advanced.</p>
+      <p>And I’d fix the length rating. It guesses body length from height alone and compares that straight to the jacket, so it calls the length generous for almost everyone. A rating that never changes doesn’t tell you anything.</p>
+    </section>
+    <p class="full">View live at <a href="https://scabs.online" target="_blank" rel="noopener"><strong data-t="scabs.online">scabs.online</strong><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></a></p>
+  </article>
+</main>
+<div class="bottom">
+  <nav aria-label="Contact">
+    <div class="row"><a class="nl" href="#contact" aria-expanded="false" aria-controls="reach" data-t="Contact"><span>Contact</span></a>
+    <span class="reach" id="reach"><a href="https://www.linkedin.com/in/sandithhewage" target="_blank" rel="noopener" data-hint="linkedin.com/in/sandithhewage"><span>LinkedIn</span><span class="icw"><svg class="ic arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></span></a><a href="mailto:sandithxyz@gmail.com" data-copy="sandithxyz@gmail.com" data-hint="sandithxyz@gmail.com"><span>Email</span><span class="icw"><svg class="ic mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M2.3 4.8L8 8.8L13.7 4.8"/></svg><svg class="ic opened" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.8L8 2L14.5 6.8V12.2Q14.5 14.2 12.5 14.2H3.5Q1.5 14.2 1.5 12.2ZM1.5 6.8L8 10.8L14.5 6.8"/></svg><svg class="ic check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5L6.5 11.7L12.8 4.6"/></svg></span></a><span class="hint meta" aria-hidden="true"><span class="ht"></span></span><span class="sr" role="status" aria-live="polite"></span></span></div>
+  </nav>
+  <footer>© 2026</footer>
+</div>
+<script src="/contact.js?v=28"></script>
+<script src="/work/work.js?v=31"></script>
+<script src="/work/crossed-paths/frames.js?v=11"></script>
+<script src="/work/case.js?v=5"></script>
+<script>
+(()=>{const pill=document.querySelector('.pill'),view=document.querySelector('.preview');let mode='standard';
+  const send=()=>view.contentWindow.setMode?.(mode);
+  pill.addEventListener('pick',e=>{mode=e.detail;send();});view.addEventListener('load',send);})();
+</script>
+</body>
+</html>

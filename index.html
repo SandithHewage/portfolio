@@ -1,423 +1,728 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sandith Hewage</title>
-  <meta name="description" content="Sandith Hewage — Cognitive Science · Design &amp; Interaction student at UC San Diego. Portfolio of UX case studies.">
-  <link rel="canonical" href="https://sandith.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sandith.com/">
-  <meta property="og:title" content="Sandith Hewage">
-  <meta property="og:description" content="Sandith Hewage — Cognitive Science · Design &amp; Interaction student at UC San Diego. Portfolio of UX case studies.">
-  <meta property="og:image" content="https://sandith.com/og.png">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sandith Hewage",
-    "jobTitle": "UX Designer",
-    "affiliation": {
-      "@type": "CollegeOrUniversity",
-      "name": "UC San Diego"
-    },
-    "sameAs": [
-      "https://linkedin.com/in/sandithhewage"
-    ]
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandith Hewage · UX Designer</title>
+<meta name="description" content="Sandith Hewage is a UX designer studying cognitive science at UC San Diego, designing for how people think.">
+<link rel="canonical" href="https://sandith.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sandith Hewage">
+<meta property="og:url" content="https://sandith.com/">
+<meta property="og:title" content="Sandith Hewage · UX Designer">
+<meta property="og:description" content="Sandith Hewage is a UX designer studying cognitive science at UC San Diego, designing for how people think.">
+<meta property="og:image" content="https://sandith.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sandith.com/#website","url":"https://sandith.com/","name":"Sandith Hewage","about":{"@id":"https://sandith.com/#person"}},{"@type":"ProfilePage","url":"https://sandith.com/","name":"Sandith Hewage · UX Designer","isPartOf":{"@id":"https://sandith.com/#website"},"mainEntity":{"@id":"https://sandith.com/#person"}},{"@type":"Person","@id":"https://sandith.com/#person","name":"Sandith Hewage","url":"https://sandith.com/","jobTitle":"UX Designer","description":"Sandith Hewage is a UX designer studying cognitive science at UC San Diego, designing for how people think.","affiliation":{"@type":"CollegeOrUniversity","name":"University of California San Diego"},"knowsAbout":["UX design","Interaction design","Cognitive science","User research"],"sameAs":["https://www.linkedin.com/in/sandithhewage","https://github.com/SandithHewage"]}]}</script>
+<script src="/analytics.js?v=2" async></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mono.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=26">
+<link rel="stylesheet" href="/contact.css?v=29">
+<style>
+  /* VOICE: bare, quiet, precise. IDEA: a concrete room with one live animal in it.
+     PICTURE: Mazzy, a Holland lop, rendered only in characters. COLOUR: bone, ink, one grey for small text.
+     TYPE: two sizes only. Large (Inter): name at 400, nav at 200 gliding to 300 on hover.
+           Meta (JetBrains Mono, 12px): tagline and nav numbers. Hierarchy comes from weight, not size.
+     LAYOUT: one edge inset on all four sides; name + tagline top-left, nav bottom-left, Mazzy right.
+     SPACING: 4px base — 4 / 8 / 12 / 16. */
+  :root{
+    --bone:#E4E3E0;--ink:#111110;--meta:#4D4B47;
+    --edge:clamp(1.25rem,3.4vw,3.5rem);                 /* the same inset on every side */
+    --fs-l:clamp(1.375rem,min(max(2.4vw,1.5rem),6vh),2.75rem);--lh-l:1.1;     /* name and nav */
+    --fs-meta:.875rem;--ls-meta:.04em;                /* tagline and index numbers */
+    --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;
+    --ease-out:cubic-bezier(.16,1,.3,1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bone);color:var(--ink);overflow:hidden}
+  body{font-family:"Inter Variable","Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:200;-webkit-font-smoothing:antialiased;cursor:default}
+  canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  .meta{font:400 var(--fs-meta)/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta)}
+
+  /* 1 — who: the heaviest text on the page */
+  header .meta{display:flex;flex-direction:column;gap:var(--s1)}
+  header{position:fixed;top:var(--edge);left:var(--edge);z-index:2;display:flex;flex-direction:column;gap:var(--s3)}
+  .name{font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:-.02em;text-transform:uppercase;font-weight:400}
+
+  /* 2 — where to go: same size as the name, lighter */
+  nav{position:fixed;left:var(--edge);bottom:var(--edge);z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+    font-size:var(--fs-l);line-height:var(--lh-l);font-weight:200;letter-spacing:-.02em}
+  /* the small print: bottom-right, sharing the nav's baseline */
+  footer{position:fixed;right:var(--edge);bottom:calc(var(--edge) + .4375rem);z-index:2;text-align:right}
+  /* wide screens: the role sits top-right with its capitals top-aligned to the name; phones keep it under the tagline */
+  @media (min-width:760px){.role{position:fixed;right:var(--edge);top:calc(var(--edge) + var(--fs-l) * .187 - .29rem)}}
+  @media (max-width:759px){nav a.nl>span::after{display:none} nav a.nl>span{transform:none!important} nav .reach{translate:0 -.375rem}}   /* phones: no index numbers, and the word doesn't slide, so the buttons keep their space */
+  @media (max-width:359px){nav .reach a{font-size:.75rem;padding-inline:.5rem} nav .reach .ic,nav .reach .icw{display:none}}   /* very narrow phones: text only, so Email stays on screen */
+  /* arrival: each word climbs from well below its line, barely there, and darkens as it settles; one word after another
+     (reduced motion switches this off above) */
+  .name>span,nav>.nl,nav .row>.nl{animation:climb 1.8s cubic-bezier(.16,1,.3,1) var(--d) backwards,ink 1.8s cubic-bezier(.4,0,.7,.7) var(--d) backwards}
+  .name>span{display:inline-block}
+  .name>span:nth-child(1){--d:.15s} .name>span:nth-child(2){--d:.33s} nav>.nl:nth-child(1){--d:.51s} nav .row>.nl{--d:.69s} nav>.nl:nth-child(3){--d:.87s}
+  @keyframes climb{from{translate:0 6em}}
+  @keyframes ink{from{opacity:0}}
+  .later{opacity:0}   /* the small mono text waits its turn */
+  /* coming back from another page of the site: everything is already there */
+  .seen .name>span,.seen nav>.nl,.seen nav .row>.nl{animation:none}
+  @media (max-width:759px){
+    nav>.nl{position:relative}
+    nav>.nl::after{content:"";position:absolute;inset:0 -.25rem}
+    nav>.nl:first-child::after{top:-.875rem} nav>.nl:last-child::after{bottom:-.875rem}
   }
-  </script>
-  <script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+</style>
+<script>
+{ // the arrival plays on a first visit or a refresh, not when you come back from another page here (or press Back)
+  const how=performance.getEntriesByType('navigation')[0]?.type;
+  window.skipIntro=how!=='reload'&&(how==='back_forward'||document.referrer.startsWith(location.origin+'/'));
+  if(window.skipIntro)document.documentElement.classList.add('seen');
+}
+</script>
 </head>
-<body class="page-home">
-<script>window.scrollTo(0, 0);</script>
+<body>
+<canvas id="ascii" aria-hidden="true"></canvas>
 
-  <a class="skip-link" href="#work">Skip to work</a>
-
-  <header class="header">
-    <a href="index.html" class="wordmark">Sandith Hewage</a>
-
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#work" class="nav-link">Work</a>
-      <a href="resume.pdf" target="_blank" rel="noopener" class="nav-link">Résumé</a>
-      <button class="nav-link contact-trigger" type="button">Contact</button>
-    </nav>
-
-    <button class="hamburger" aria-label="Menu" aria-expanded="false">
-      <svg class="icon-menu" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <rect x="0" y="3" width="20" height="2" rx="1" fill="currentColor"/>
-        <rect x="0" y="9" width="20" height="2" rx="1" fill="currentColor"/>
-        <rect x="0" y="15" width="20" height="2" rx="1" fill="currentColor"/>
-      </svg>
-      <svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="17" y1="3" x2="3" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </header>
-
-  <nav class="mobile-menu" aria-label="Mobile navigation">
-    <a href="#work" class="mobile-menu-link">Work</a>
-    <a href="resume.pdf" target="_blank" rel="noopener" class="mobile-menu-link">Résumé</a>
-    <button class="mobile-menu-link contact-trigger" type="button">Contact</button>
-  </nav>
-
-  <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-label="Contact">
-    <div class="contact-modal-backdrop"></div>
-    <div class="contact-modal-panel">
-
-      <div class="contact-modal-links">
-        <a href="mailto:sandithxyz@gmail.com" class="contact-modal-link">
-          sandithxyz@gmail.com
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.25"/>
-            <path d="M1 6l7 4.5 7-4.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a href="https://linkedin.com/in/sandithhewage" target="_blank" rel="noopener" class="contact-modal-link">
-          linkedin.com/in/sandithhewage
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect x="2" y="9" width="4" height="12"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-      </div>
-    </div>
+<main>
+<header>
+  <h1 class="name"><span>Sandith</span> <span>Hewage</span></h1>
+  <div class="meta">
+    <p class="tagline">Designing for how people think</p>
+    <p class="role">UX designer · Cognitive Science, UCSD</p>
   </div>
+</header>
+</main>
 
-  <main>
+<nav aria-label="Primary">
+  <a class="nl" href="/work/" data-t="Work"><span data-i="01">Work</span></a>
+  <div class="row"><a class="nl" href="#contact" aria-expanded="false" aria-controls="reach" data-t="Contact"><span data-i="02">Contact</span></a>
+    <span class="reach" id="reach"><a href="https://www.linkedin.com/in/sandithhewage" target="_blank" rel="noopener" data-hint="linkedin.com/in/sandithhewage"><span>LinkedIn</span><span class="icw"><svg class="ic arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></span></a><a href="mailto:sandithxyz@gmail.com" data-copy="sandithxyz@gmail.com" data-hint="sandithxyz@gmail.com"><span>Email</span><span class="icw"><svg class="ic mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M2.3 4.8L8 8.8L13.7 4.8"/></svg><svg class="ic opened" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.8L8 2L14.5 6.8V12.2Q14.5 14.2 12.5 14.2H3.5Q1.5 14.2 1.5 12.2ZM1.5 6.8L8 10.8L14.5 6.8"/></svg><svg class="ic check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5L6.5 11.7L12.8 4.6"/></svg></span></a><span class="hint meta" aria-hidden="true"><span class="ht"></span></span><span class="sr" role="status" aria-live="polite"></span></span></div>
+  <a class="nl" href="/resume" target="_blank" rel="noopener" data-t="Resume"><span data-i="03">Resume</span></a>
+</nav>
 
-    <section class="hero">
 
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <h1>Designing for how people think.</h1>
-          <p>Cognitive Science · Design &amp; Interaction, UC San Diego</p>
-        </div>
-      </div>
+<footer class="meta">© 2026</footer>
+<script>
+// the small mono text comes second: once the words have landed, it decodes from random characters. Mazzy is last
+if(!window.skipIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const els=[...document.querySelectorAll('.tagline,.role,footer')], set='#%&$@*+=?/<>[]{}01XZ';
+  els.forEach(el=>el.classList.add('later'));
+  let done=false;
+  const decode=()=>{
+    if(done) return; done=true;
+    els.forEach((el,k)=>setTimeout(()=>{   // one after another: under the name, top right, bottom right
+      const text=el.textContent, each=650/text.length, t0=performance.now(); let last=0;
+      el.classList.remove('later');
+      const step=now=>{
+        const n=Math.floor((now-t0)/each);                 // characters locked so far
+        if(n>=text.length){el.textContent=text;return;}
+        if(now-last>45){last=now;el.textContent=[...text].map((c,i)=>i<n||c===' '?c:i<n+8?set[Math.random()*set.length|0]:'\u00a0').join('');}
+        requestAnimationFrame(step);
+      };
+      step(t0);
+    },k*400));
+  };
+  setTimeout(decode,2200);                               // after the words have landed
+  setTimeout(()=>{window.textIn=true;},3750);            // then it's Mazzy's turn
+}
+</script>
 
-      <div class="hero-detail">
-        <span>San Diego</span>
-        <span>© 2026</span>
-      </div>
+<script src="mazzy-rig.js?v=1" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{   // the text paints first, Mazzy follows
+const canvas=document.getElementById('ascii');
+const gl=canvas.getContext('webgl',{antialias:false});
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!gl||!window.MAZZY_RIG){/* no WebGL: the page still works, just without Mazzy */}
+else{
 
-    </section>
+/* ---------- characters: light -> dense (Bourke ramp, reversed) ---------- */
+const RAMP=" .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+const CELL_W=3, CELL_H=5.5, FONT_PX=5;   // finer: 6x11 px cells on retina (was 8x14, then 7x12); 1x screens keep 4x6
+let DPR=Math.min(devicePixelRatio||1,2);
 
-    <section class="work" id="work" aria-labelledby="work-heading">
-      <div class="container">
+/* ---------- camera (shared by shader and JS) ---------- */
+const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l);};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k], mix3=(a,b,t)=>add(mul(a,1-t),mul(b,t));
+const RO=[0,.9,6.2], FWD=norm(sub([0,-.3,0],RO)), RIGHT=norm(cross(FWD,[0,1,0])), UP=cross(RIGHT,FWD), F=1.9;
+const FLOOR=-1.18;
 
-        <p class="work-label" id="work-heading">Work</p>
+/* ---------- shaders: the mesh, skinned procedurally ---------- */
+const COMMON=`
+vec3 rx(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
+vec3 ry(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
+vec3 rz(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}`;
+const RIG=window.MAZZY_RIG, NBONE=RIG.bones.length;
+const MESH_VS=`
+precision highp float;
+attribute vec3 aPos;attribute vec3 aNrm;attribute vec3 aM;attribute vec4 aI0,aI1,aW0,aW1;varying float vUnder;
+uniform vec2 uRes,uOff;uniform float uScale;
+uniform vec3 uRo,uRight,uUp,uFwd;uniform float uF;
+uniform float uBreath,uTwitch,uChew;
+uniform vec4 uB[${NBONE*3}];          // per bone: the three rows of its 3x4 transform
+varying vec3 vN,vP,vL,vT,vNE;varying vec4 vW;
+const vec3 NOSE=vec3(0.,.067,1.127),CHIN=vec3(0.,-.12,1.0),NOSEM=vec3(${RIG.nose[0]},${RIG.nose[1]},${RIG.nose[2]-.02});
+vec4 r0,r1,r2;
+void bone(float i,float w){int b=int(i+.5)*3;r0+=uB[b]*w;r1+=uB[b+1]*w;r2+=uB[b+2]*w;}
+void main(){
+  vec3 p=aPos*1.25,n=aNrm;vL=p;
+  vW=vec4(aM.x,aM.z,0.,0.);vT=vec3(0.,smoothstep(.075,.05,length(p-NOSEM)),aM.y);   // ao · nose pink · inner-ear pink
+  vUnder=smoothstep(-.55,-.9,aNrm.y);
+  vec3 ne=normalize(p-vec3(p.x<0.?-.21:.21,.34,.707));
+  // nose, whisker pads and chin move in bind space, so they ride along with the head bone
+  float nw=1.-smoothstep(.03,.15,length(p-NOSE));p.y+=nw*uTwitch*.024;p.z+=nw*uTwitch*.006;p.x*=1.+nw*uTwitch*.05;
+  float pw=1.-smoothstep(.05,.2,length(vec3(abs(p.x),p.y,p.z)-vec3(.09,0.,1.02)));p.y+=pw*uTwitch*.01;
+  float cw=1.-smoothstep(.03,.14,length(p-CHIN));p.y-=cw*uChew*.018;
+  p.x*=1.+uBreath*.012*(1.-aM.z);    // breathing widens the body, not the head
+  // skeleton: blend of up to eight bones
+  r0=vec4(0.);r1=vec4(0.);r2=vec4(0.);
+  bone(aI0.x,aW0.x);bone(aI0.y,aW0.y);bone(aI0.z,aW0.z);bone(aI0.w,aW0.w);
+  bone(aI1.x,aW1.x);bone(aI1.y,aW1.y);bone(aI1.z,aW1.z);bone(aI1.w,aW1.w);
+  float ws=1./(dot(aW0,vec4(1.))+dot(aW1,vec4(1.)));r0*=ws;r1*=ws;r2*=ws;
+  vec4 ph=vec4(p,1.);p=vec3(dot(r0,ph),dot(r1,ph),dot(r2,ph));
+  p.y=max(p.y,-1.18);   // the floor is solid: nothing ever sinks below it
+  n=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));vNE=vec3(dot(r0.xyz,ne),dot(r1.xyz,ne),dot(r2.xyz,ne));
+  vP=p;vN=n;
+  vec3 d=p-uRo;float z=dot(d,uFwd);
+  vec2 uv=vec2(dot(d,uRight),dot(d,uUp))*uF/z;
+  vec2 ndc=(uOff+uv*uRes.y/uScale)*2./uRes;
+  gl_Position=vec4(ndc*z,((z-1.)/19.*2.-1.)*z,z);
+}`;
+const MESH_FS=`
+precision highp float;
+varying vec3 vN,vP,vL,vT,vNE;varying vec4 vW;
+varying float vUnder;
+uniform vec3 uRo;uniform float uTime,uBlinkL,uBlinkR;
+float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main(){
+  vec3 v=normalize(uRo-vP),n=length(vN)>.01?normalize(vN):v;
+  float inside=step(dot(n,v),0.);if(inside>.5)n=-n;   // seeing the inside of a fold: shade it as a shadowed crease
+  vec3 L=normalize(vec3(.5+.12*sin(uTime*.05),.82,.45));
+  float dif=max(dot(n,L),0.),ao=vW.x,sky=.5+.5*n.y;
+  float lum=(.32+.68*dif)*(.38+.62*ao)+.16*sky*ao;
+  float fur=vn(vL*vec3(18.,36.,18.))*.6+vn(vL*44.)*.4;
+  float rim=pow(1.-abs(dot(n,v)),4.);
+  float ink=mix(.04,.74,pow(1.-clamp(lum,0.,1.),1.85))+(fur-.5)*.08+rim*.14;
+  vec3 alb=vec3(.97,.96,.94)*(.95+.08*fur);
+  // the sculpt's flat base (paw pads and belly): soften it so it doesn't read as a cut-off plane when she stands
+  alb*=1.-.14*vUnder;ink+=.1*vUnder;
+  alb*=1.-.82*inside;ink=mix(ink,max(ink,.7),inside);
+  float sp=0.;
+  // eyes: an analytic globe so the outline is a clean circle and the shading is smooth
+  float sx=vL.x<0.?-1.:1.;
+  float uBlink=sx>0.?uBlinkR:uBlinkL;
+  vec3 ec=vec3(sx*.21,.34,.707),ed=vL-ec,ax=normalize(vec3(sx*.85,.14,.52));
+  float ca=dot(normalize(ed),ax);
+  vec3 eu=normalize(vec3(0.,1.,0.)-ax*ax.y),ew=cross(ax,eu);
+  vec3 dn=normalize(ed);
+  float vy=dot(dn,eu)/.653,vx=dot(dn,ew)/.653;
+  float disc=smoothstep(.74,.775,ca)*(1.-smoothstep(.17,.2,length(ed)));
+  float lid=1.15-2.5*uBlink+.22*vx*vx;                     // upper lid sweeps down, slightly curved
+  float open=1.-smoothstep(lid-.05,lid+.05,vy);
+  float lash=disc*(1.-smoothstep(.0,.12,abs(vy-lid)))*smoothstep(.03,.25,uBlink);
+  float eye=disc*open;
+  float nose=vT.y,inner=vT.z;
+  ink+=inner*.08;alb=mix(alb,vec3(.96,.75,.74),inner*.85);
+  ink=mix(ink,max(ink,.34)+.04,nose);alb=mix(alb,vec3(.9,.6,.64),nose);
+  if(eye>.01){
+    vec3 ne=normalize(vNE);
+    float edge=smoothstep(.74,.86,ca);                       // darker toward the rim of the globe
+    float gl=max(dot(ne,L),0.);
+    sp=pow(max(dot(reflect(-v,ne),normalize(vec3(-.25,.75,.6))),0.),28.)*smoothstep(.8,.9,ca);
+    float ie=clamp(.99-.1*gl*edge-sp*.95,0.,1.);
+    ink=mix(ink,ie,eye);alb=mix(alb,vec3(.02+.05*gl*edge),eye);sp*=eye;}
+  ink=mix(ink,max(ink,.62),lash);alb=mix(alb,vec3(.35,.33,.32),lash*.8);
+  gl_FragColor=vec4(clamp(ink,.03,1.),1.,0.,1.);
+}`;
+const GLYPH=`
+precision highp float;
+uniform sampler2D uInk,uAtlas;uniform vec2 uCellPx,uGrid,uMid,uRad;uniform float uN,uIn,uTick;uniform vec3 uBg,uFg;
+float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec2 cell=floor(gl_FragCoord.xy/uCellPx);
+  vec4 s=texture2D(uInk,(cell+.5)/uGrid);
+  float ink=s.r;
+  if(s.g<.05){ // fuzz just outside her outline
+    float nb=max(max(texture2D(uInk,(cell+vec2(1.5,.5))/uGrid).g,texture2D(uInk,(cell+vec2(-.5,.5))/uGrid).g),
+                 max(texture2D(uInk,(cell+vec2(.5,1.5))/uGrid).g,texture2D(uInk,(cell+vec2(.5,-.5))/uGrid).g));
+    ink=step(.3,nb)*step(.5,h2(cell))*.15;
+  }
+  // arrival: until a cell's turn comes it shows a changing random character, in a loose cloud where she will be
+  if(uIn<1.&&uIn<.2+.8*h2(cell+7.3)){
+    float cloud=1.-smoothstep(.45,1.15,length((gl_FragCoord.xy-uMid)/uRad)+(h2(cell+19.1)-.5)*.45);   // a ragged edge, not an oval
+    cloud*=smoothstep(-.78,-.70,(gl_FragCoord.y-uMid.y)/uRad.y);   // stops at her feet (y runs upward here)
+    float on=step(h2(cell+3.1),cloud*.7)*step(.02,cloud);
+    ink=on*(.06+.7*h2(cell+uTick*.731));
+  }
+  float idx=floor(clamp(ink,0.,.999)*uN);
+  vec2 local=fract(gl_FragCoord.xy/uCellPx);
+  float a=texture2D(uAtlas,vec2((idx+local.x)/uN,local.y)).a;
+  vec3 fg=mix(vec3(.55,.54,.52),uFg,smoothstep(.15,.85,ink));
+  float born=h2(cell+11.7)*.6, fade=smoothstep(born,born+.1+.28*h2(cell+5.2),uIn);   // each character fades in at its own moment and speed
+  gl_FragColor=vec4(mix(uBg,fg,a*fade),1.);
+}`;
+const VERT=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
+function program(vs,fs){const p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,vs));
+  gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);
+  const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm);}
+  const a={};const na=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);
+  for(let i=0;i<na;i++){const nm=gl.getActiveAttrib(p,i).name;a[nm]=gl.getAttribLocation(p,nm);}
+  return {p,u,a};}
+const mesh=program(MESH_VS,MESH_FS), glyph=program(VERT,GLYPH);
+const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 
-        <div class="grid">
+/* mesh data, 28 bytes per vertex: int16 position, int8 normal, ao / inner-ear / head masks, 8 bone ids, 8 weights */
+const bin=atob(RIG.b64), raw=new Uint8Array(bin.length), ST=RIG.stride;
+for(let i=0;i<bin.length;i++)raw[i]=bin.charCodeAt(i);   // a plain loop: far quicker than Uint8Array.from with a callback
+const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,raw.subarray(0,RIG.nv*ST),gl.STATIC_DRAW);
+const ibo=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(raw.buffer,RIG.nv*ST,RIG.ni),gl.STATIC_DRAW);
+const MESH_ATTRS=[['aPos',3,gl.SHORT,true,0],['aNrm',3,gl.BYTE,true,6],['aM',3,gl.UNSIGNED_BYTE,true,9],
+  ['aI0',4,gl.UNSIGNED_BYTE,false,12],['aI1',4,gl.UNSIGNED_BYTE,false,16],['aW0',4,gl.UNSIGNED_BYTE,true,20],['aW1',4,gl.UNSIGNED_BYTE,true,24]];
+function bindMesh(){gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
+  for(const [n,k,t,nz,o] of MESH_ATTRS){const l=mesh.a[n];if(l===undefined||l<0)continue;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,t,nz,ST,o);}}
+function bindQuad(){for(const [n] of MESH_ATTRS){const l=mesh.a[n];if(l!==undefined&&l>=0)gl.disableVertexAttribArray(l);}
+  const a=glyph.a;gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.enableVertexAttribArray(a.p);gl.vertexAttribPointer(a.p,2,gl.FLOAT,false,0,0);}
+function texParams(filter){for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,filter],[gl.TEXTURE_MAG_FILTER,filter],
+  [gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);}
 
-          <a class="card" href="mts.html" aria-label="MTS Trolley Doors">
-            <div class="card-image card-image--asset">
-              <svg id="svg-mts" class="card-asset card-asset--mts" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 689.759 626.92" aria-hidden="true">
-                <defs>
-                  <style>
-                    #svg-mts .cls-1 { fill: #f2f2f2; }
-                    #svg-mts .cls-1, #svg-mts .cls-2, #svg-mts .cls-3, #svg-mts .cls-4, #svg-mts .cls-5 { stroke: #111; stroke-linecap: round; }
-                    #svg-mts .cls-1, #svg-mts .cls-2, #svg-mts .cls-3, #svg-mts .cls-5 { stroke-miterlimit: 10; }
-                    #svg-mts .cls-1, #svg-mts .cls-3, #svg-mts .cls-4, #svg-mts .cls-5 { stroke-width: 7px; }
-                    #svg-mts .cls-6 { fill: #444; }
-                    #svg-mts .cls-2 { stroke-width: 10px; }
-                    #svg-mts .cls-2, #svg-mts .cls-3, #svg-mts .cls-4 { fill: #dbd8d4; }
-                    #svg-mts .cls-4 { stroke-linejoin: round; }
-                    #svg-mts .cls-5 { fill: none; }
-                    #svg-mts .seat-back { fill: #c8c8c8; stroke: #111; stroke-width: 5px; }
-                    #svg-mts .seat-cushion { fill: #b8b8b8; stroke: #111; stroke-width: 5px; }
-                    @keyframes doorOpenLeftLoop {
-                      0% { transform: translateX(0); }
-                      25% { transform: translateX(-77.46px); }
-                      75% { transform: translateX(-77.46px); }
-                      100% { transform: translateX(0); }
-                    }
-                    @keyframes doorOpenRightLoop {
-                      0% { transform: translateX(0); }
-                      25% { transform: translateX(77.46px); }
-                      75% { transform: translateX(77.46px); }
-                      100% { transform: translateX(0); }
-                    }
-                    @keyframes wheelSpin {
-                      0% { transform: rotate(0deg); }
-                      100% { transform: rotate(360deg); }
-                    }
-                    .door-left { animation: doorOpenLeftLoop 4s ease-in-out infinite; }
-                    .door-right { animation: doorOpenRightLoop 4s ease-in-out infinite; }
-                    .wheel { animation: wheelSpin 2s linear infinite; }
-                    .wheel-left { transform-origin: 135.989px 512.456px; }
-                    .wheel-right { transform-origin: 551.811px 512.456px; }
-                  </style>
-                </defs>
-                <rect class="cls-2" x="44.604" y="149.586" width="600.551" height="336.886" rx="32.014" ry="32.014"/>
-                <rect class="cls-5" x="62.652" y="180.269" width="146.675" height="152.743" rx="20" ry="20"/>
-                <rect class="cls-5" x="478.473" y="180.269" width="146.675" height="152.743" rx="20" ry="20"/>
-                <g class="wheel wheel-left">
-                  <circle class="cls-3" cx="135.989" cy="512.456" r="22.801"/>
-                  <circle class="cls-5" cx="135.989" cy="512.456" r="8.883"/>
-                </g>
-                <g class="wheel wheel-right">
-                  <circle class="cls-3" cx="551.811" cy="512.456" r="22.801"/>
-                  <circle class="cls-5" cx="551.811" cy="512.456" r="8.883"/>
-                </g>
-                <line class="cls-1" x1="158.79" y1="512.456" x2="529.01" y2="512.456"/>
-                <path class="cls-4" d="M288.424,145.651v-.706c0-8.441,6.843-15.284,15.284-15.284h84.301c8.441,0,15.284,6.843,15.284,15.284v.706"/>
-                <rect class="seat-back" x="247.073" y="285" width="193.654" height="90" rx="4"/>
-                <rect class="seat-cushion" x="247.073" y="365" width="193.654" height="35" rx="3"/>
-                <g class="door-left">
-                  <path class="cls-3" d="M247.073,166.598h96.827v302.861h-96.827c-11.038,0-20-8.962-20-20V186.598c0-11.038,8.962-20,20-20Z"/>
-                  <rect class="cls-3" x="247.757" y="180.269" width="79.376" height="152.743" rx="20" ry="20"/>
-                  <circle class="cls-6" cx="317.838" cy="355.712" r="9.295"/>
-                </g>
-                <g class="door-right">
-                  <path class="cls-3" d="M343.9,166.598h96.827c11.038,0,20,8.962,20,20v262.861c0,11.038-8.962,20-20,20h-96.827V166.598h0Z"/>
-                  <rect class="cls-3" x="362.625" y="180.269" width="79.376" height="152.743" rx="20" ry="20"/>
-                  <circle class="cls-6" cx="368.344" cy="355.712" r="9.295"/>
-                </g>
-                <line class="cls-5" x1="247.073" y1="166.598" x2="440" y2="166.598"/>
-                <line class="cls-5" x1="247.073" y1="469.459" x2="440" y2="469.459"/>
-              </svg>
-            </div>
-            <div class="card-content">
-              <p class="card-title">MTS Trolley Doors</p>
-              <p class="card-hook">The button works. It never tells you it heard you.</p>
-            </div>
-          </a>
+const atlasTex=gl.createTexture(), inkTex=gl.createTexture(), fbo=gl.createFramebuffer(), depthRb=gl.createRenderbuffer();
+let W=0,H=0,cols=0,rows=0,cpw=0,cph=0;
+const FONT=()=>`400 ${Math.max(6,Math.round(FONT_PX*DPR))}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+function buildAtlas(){
+  const c=document.createElement('canvas');c.width=cpw*RAMP.length;c.height=cph;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=FONT();
+  [...RAMP].forEach((g,i)=>x.fillText(g,i*cpw+cpw/2,cph/2+DPR*.5));
+  gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);texParams(gl.LINEAR);
+}
+function resize(){
+  DPR=Math.min(devicePixelRatio||1,2);
+  W=Math.floor(innerWidth*DPR);H=Math.floor(innerHeight*DPR);
+  canvas.width=W;canvas.height=H;
+  cpw=Math.max(4,Math.round(CELL_W*DPR));cph=Math.max(6,Math.round(CELL_H*DPR));
+  cols=Math.ceil(W/cpw);rows=Math.ceil(H/cph);
+  gl.bindTexture(gl.TEXTURE_2D,inkTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cols*2,rows*2,0,gl.RGBA,gl.UNSIGNED_BYTE,null);texParams(gl.LINEAR);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,depthRb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,cols*2,rows*2);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,inkTex,0);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depthRb);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);buildAtlas();
+}
 
-          <a class="card" href="smart-dnd.html" aria-label="Smart DND">
-            <div class="card-image card-image--asset">
-              <svg id="svg-dnd" class="card-asset card-asset--dnd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 689.759 626.92" aria-hidden="true">
-                <defs>
-                  <style>
-                    #svg-dnd .cls-1 { stroke-width: 13px; }
-                    #svg-dnd .cls-1, #svg-dnd .cls-2, #svg-dnd .cls-3, #svg-dnd .cls-4, #svg-dnd .cls-5 { fill: none; stroke: #111; }
-                    #svg-dnd .cls-1, #svg-dnd .cls-4, #svg-dnd .cls-5 { stroke-miterlimit: 10; }
-                    #svg-dnd .cls-2 { stroke-width: 7px; }
-                    #svg-dnd .cls-2, #svg-dnd .cls-3 { stroke-linejoin: round; }
-                    #svg-dnd .cls-2, #svg-dnd .cls-3, #svg-dnd .cls-4, #svg-dnd .cls-5 { stroke-linecap: round; }
-                    #svg-dnd .cls-3, #svg-dnd .cls-4 { stroke-width: 10px; }
-                    #svg-dnd .cls-6 { fill: #fff; }
-                    #svg-dnd .cls-5 { stroke-width: 36px; }
-                    @keyframes slideInNotification {
-                      0% { transform: translateY(-80px) scale(0.8); opacity: 0; }
-                      8% { transform: translateY(0) scale(1); opacity: 1; }
-                      87% { transform: translateY(0) scale(1); opacity: 1; }
-                      100% { transform: translateY(0) scale(1); opacity: 0; }
-                    }
-                    .notification-group {
-                      transform-origin: 50% -50px;
-                      animation: slideInNotification 6.5s cubic-bezier(0.34, 1.87, 0.64, 1) infinite;
-                    }
-                  </style>
-                </defs>
-                <path class="cls-1" d="M61.443,604.155V221.548c0-49.589,40.2-89.789,89.789-89.789h387.295c49.589,0,89.789,40.2,89.789,89.789v382.607"/>
-                <line class="cls-5" x1="285.598" y1="169.386" x2="404.161" y2="169.386"/>
-                <path class="cls-6" d="M390.339,158.495c-.529.376-5.954,4.367-5.777,10.891.092,3.381,1.645,5.839,2.426,6.91.397.494,3.225,3.893,7.958,3.979,5.89.107,9.086-5.022,9.214-5.235-.463.079-6.839,1.06-11.309-3.77-3.144-3.398-4.112-8.339-2.513-12.774Z"/>
-                <g class="notification-group">
-                  <rect class="cls-1" x="101.99" y="245.092" width="485.779" height="204.368" rx="67.031" ry="67.031"/>
-                  <polyline class="cls-4" points="166.061 310.689 182.956 328.391 236.188 384.165"/>
-                  <path class="cls-3" d="M217.38,365.563h-46.297c1.614-1.182,3.397-4.321,6.458-7.61,2.667-2.866,1.901-5.341,2.099-7.085-.062-4.774-.124-9.549-.186-14.323.153-1.276.527-3.097,1.503-5.076.636-1.29,1.362-2.312,1.999-3.078"/>
-                  <path class="cls-2" d="M194.231,379.693c.299.351,2.824,3.213,6.893,3.025,3.609-.167,5.75-2.609,6.104-3.025"/>
-                  <path class="cls-3" d="M188.404,315.152c.924-.773,7.469-6.07,16.303-4.463,7.065,1.285,12.922,6.5,15.295,13.539,1.2,4.163.888,8.448.95,12.844.044,3.109-.044,4.292,1.139,8.102,1.064,2.913,1.889,4.378,2.954,7.291"/>
-                  <line class="cls-3" x1="321.64" y1="310.387" x2="533.943" y2="310.387"/>
-                  <line class="cls-3" x1="533.943" y1="379.693" x2="353.843" y2="379.693"/>
-                  <line class="cls-3" x1="533.943" y1="346.977" x2="394.36" y2="346.977"/>
-                </g>
-              </svg>
-            </div>
-            <div class="card-content">
-              <p class="card-title">Smart DND</p>
-              <p class="card-hook">Your phone knows your contacts. It doesn't know your people.</p>
-            </div>
-          </a>
+/* ---------- projection helpers (css px, top-left origin) ---------- */
+const layout=()=>innerWidth<760?{offX:0,offY:innerHeight*.04-12,scale:1.55}:{offX:innerWidth*.2,offY:-innerHeight*.09,scale:1.08};
+function project(p){const L=layout(),d=sub(p,RO),z=dot(d,FWD);
+  const ux=dot(d,RIGHT)*F/z,uy=dot(d,UP)*F/z;
+  return [innerWidth/2+L.offX+ux*innerHeight/L.scale, innerHeight/2-L.offY-uy*innerHeight/L.scale, z];}
+function ray(sx,sy){const L=layout();
+  const ux=(sx-innerWidth/2-L.offX)/innerHeight*L.scale, uy=(innerHeight/2-L.offY-sy)/innerHeight*L.scale;
+  return norm(add(add(mul(RIGHT,ux),mul(UP,uy)),mul(FWD,F)));}
+const pxPerUnit=z=>F/z/layout().scale*innerHeight;
+const RX=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return [p[0],c*p[1]-s*p[2],s*p[1]+c*p[2]];};
+const RY=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return [c*p[0]+s*p[2],p[1],-s*p[0]+c*p[2]];};
+const RZ=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return [c*p[0]-s*p[1],s*p[0]+c*p[1],p[2]];};
 
-          <a class="card" href="queue.html" aria-label="Queue">
-            <div class="card-image card-image--asset">
-              <svg id="svg-queue" class="card-asset card-asset--queue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 689.759 626.92" aria-hidden="true">
-                <defs>
-                  <style>
-                    #svg-queue .cls-1 { stroke-linejoin: round; stroke-width: 35px; }
-                    #svg-queue .cls-1, #svg-queue .cls-2 { fill: none; stroke: #111; }
-                    #svg-queue .cls-2 { stroke-linecap: round; stroke-miterlimit: 10; stroke-width: 20px; }
-                    @keyframes minuteHandTick {
-                      0% { transform: rotate(0deg); }
-                      100% { transform: rotate(180deg); }
-                    }
-                    .minute-hand {
-                      animation: minuteHandTick 30s steps(30, end) infinite;
-                      transform-origin: 344.879px 311.562px;
-                    }
-                  </style>
-                </defs>
-                <path class="cls-1" d="M329.899,609.05c-29.812-1.784-50.922-5.822-66.07-10.86-.031-.01-.077-.025-.09-.03-17.07-6.66-30.27-15.16-39.64-22.35,4.5-.15,23.22-1.26,37.46-16.15,2.74-2.86,9-10.06,12.15-21.24.54-1.91,7.45-28.14-10.6-48.43-13.2-14.85-30.91-16.58-34.98-16.87,2.48-3.53,8.09-12.53,8.06-24.94-.06-20.14-14.94-32.32-17.36-34.23-10.4-8.23-21.44-9.46-25.38-9.72-14.93-.97-25.65,5.67-28.93,7.88.06-3.16-.08-16.16-9.97-27.09-13.29-14.69-32.57-12.79-34.53-12.57-5.63.34-17.69,1.83-29.91,9.99-15.51,10.36-21.46,24.91-23.29,30.03-4.45-12.372-8.812-26.949-12.18-43.5-3.451-16.957-5.133-32.425-5.843-45.8l.123-9.71C48.919,150,181.419,17.5,344.879,17.5s295.96,132.5,295.96,295.96-132.5,295.96-295.96,295.96c-5.02,0-10.02-.13-14.98-.37-22.8-1.14-44.92-4.86-66.07-10.86l-.09-.03"/>
-                <g>
-                  <line class="cls-2" x1="462.715" y1="431.296" x2="344.879" y2="313.46"/>
-                </g>
-                <g class="minute-hand">
-                  <line class="cls-2" x1="344.879" y1="311.562" x2="344.879" y2="90.766"/>
-                </g>
-              </svg>
-            </div>
-            <div class="card-content">
-              <p class="card-title">Queue</p>
-              <p class="card-hook">Waiting doesn't feel bad because it's long. It feels bad because it's uncertain.</p>
-            </div>
-          </a>
+/* ---------- skeleton: forward kinematics, leg IK, skinning matrices ---------- */
+// Each joint turns about its own rest position; a bone's matrix carries rest-pose points to where they are now.
+const JN=RIG.joints.length, JI={};RIG.joints.forEach((j,i)=>{JI[j.n]=i;});
+const JP=RIG.joints.map(j=>j.p), JX=RIG.joints.map(j=>j.x), BJ=RIG.bones.map(n=>JI[n]), NB=BJ.length;
+const m3=(a,b)=>[a[0]*b[0]+a[1]*b[3]+a[2]*b[6],a[0]*b[1]+a[1]*b[4]+a[2]*b[7],a[0]*b[2]+a[1]*b[5]+a[2]*b[8],
+  a[3]*b[0]+a[4]*b[3]+a[5]*b[6],a[3]*b[1]+a[4]*b[4]+a[5]*b[7],a[3]*b[2]+a[4]*b[5]+a[5]*b[8],
+  a[6]*b[0]+a[7]*b[3]+a[8]*b[6],a[6]*b[1]+a[7]*b[4]+a[8]*b[7],a[6]*b[2]+a[7]*b[5]+a[8]*b[8]];
+const mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const mT=m=>[m[0],m[3],m[6],m[1],m[4],m[7],m[2],m[5],m[8]], I3=[1,0,0,0,1,0,0,0,1];
+const rotX=a=>{const c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,c,-s,0,s,c];};
+const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,s,0,1,0,-s,0,c];};
+const rotZ=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,-s,0,s,c,0,0,0,1];};
+const Eul=(y,p,r)=>m3(rotY(y),m3(rotX(p),rotZ(r)));          // roll, then pitch, then yaw (as the head always turned)
+const len=v=>Math.hypot(v[0],v[1],v[2]);
+const sst=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t);};
+const LR=[],LT=[],WR=[],WT=[];
+function fkReset(){for(let i=0;i<JN;i++){LR[i]=I3;LT[i]=null;}}
+function fk(rootR,rootT){
+  for(let i=0;i<JN;i++){const p=JX[i],R=LR[i];let t=sub(p,mv(R,p));if(LT[i])t=add(t,LT[i]);
+    const a=JP[i];if(a<0){WR[i]=m3(rootR,R);WT[i]=add(mv(rootR,t),rootT);}else{WR[i]=m3(WR[a],R);WT[i]=add(mv(WR[a],t),WT[a]);}}}
+const carry=(j,p)=>add(mv(WR[j],p),WT[j]);      // where a rest-pose point attached to joint j is now
+const jpos=j=>carry(j,JX[j]);
+function ik2(H,A,a,b,n,hint){                    // two-bone IK: the middle joint for ends H and A, bending toward hint
+  let d=sub(A,H),dl=len(d);const u=mul(d,1/dl);dl=Math.min(Math.max(dl,Math.abs(a-b)+1e-4),a+b-1e-4);
+  const ca=(a*a+dl*dl-b*b)/(2*a*dl),sa=Math.sqrt(Math.max(0,1-ca*ca));let v=norm(cross(n,u));if(dot(v,hint)<0)v=mul(v,-1);
+  return add(H,add(mul(u,a*ca),mul(v,a*sa)));}
+function basis(d,up){const x=norm(d),z=norm(cross(x,up)),y=cross(z,x);return [x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]];}
+const aim=(bd,nd,bu,nu)=>m3(basis(nd,nu),mT(basis(bd,bu)));
+function m2q(m){const t=m[0]+m[4]+m[8];let s;
+  if(t>0){s=Math.sqrt(t+1)*2;return [.25*s,(m[7]-m[5])/s,(m[2]-m[6])/s,(m[3]-m[1])/s];}
+  if(m[0]>m[4]&&m[0]>m[8]){s=Math.sqrt(1+m[0]-m[4]-m[8])*2;return [(m[7]-m[5])/s,.25*s,(m[1]+m[3])/s,(m[2]+m[6])/s];}
+  if(m[4]>m[8]){s=Math.sqrt(1+m[4]-m[0]-m[8])*2;return [(m[2]-m[6])/s,(m[1]+m[3])/s,.25*s,(m[5]+m[7])/s];}
+  s=Math.sqrt(1+m[8]-m[0]-m[4])*2;return [(m[3]-m[1])/s,(m[2]+m[6])/s,(m[5]+m[7])/s,.25*s];}
+function q2m(q){const [w,x,y,z]=q;return [1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];}
+function slerpM(A,B,t){if(t<=0)return A;if(t>=1)return B;const a=m2q(A);let b=m2q(B),d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];
+  if(d<0){b=b.map(v=>-v);d=-d;}let k0=1-t,k1=t;if(d<.9995){const th=Math.acos(d),s=Math.sin(th);k0=Math.sin((1-t)*th)/s;k1=Math.sin(t*th)/s;}
+  const q=a.map((v,i)=>v*k0+b[i]*k1),l=Math.hypot(...q);return q2m(q.map(v=>v/l));}
+const J_={};['pelvis','spine1','spine2','chest','neck','head'].forEach(n=>{J_[n]=JI[n];});
+// hips rise just enough to keep her rump on the floor as the pelvis tips back (solved offline): 0.144 at a full stand
+const liftFor=r=>{const x=Math.min(Math.max(r,0),.85)/.85;return .145*(1-(1-x)*(1-x));};
+const REST_POSE={rear:0,lead:0,pawL:0,pawR:0,bodyYaw:-.35,yaw:0,pitch:0,roll:0,neck:0,tYaw:0,tPitch:0,rest:true};
 
-          <a class="card" href="scabs.html" aria-label="Scabs">
-            <div class="card-image card-image--asset">
-              <svg id="svg-scabs" class="card-asset card-asset--scabs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 689.759 626.92" aria-hidden="true">
-                <defs>
-                  <style>
-                    @keyframes drawLine1 {
-                      0% { stroke-dashoffset: 238.334; }
-                      4.5% { stroke-dashoffset: 238.334; }
-                      16.4% { stroke-dashoffset: 0; }
-                      88% { stroke-dashoffset: 0; }
-                      100% { stroke-dashoffset: 238.334; }
-                    }
-                    @keyframes drawLine2 {
-                      0% { stroke-dashoffset: 194.654; }
-                      17.9% { stroke-dashoffset: 194.654; }
-                      29.9% { stroke-dashoffset: 0; }
-                      88% { stroke-dashoffset: 0; }
-                      100% { stroke-dashoffset: 194.654; }
-                    }
-                    @keyframes drawLine3 {
-                      0% { stroke-dashoffset: 214.587; }
-                      31.3% { stroke-dashoffset: 214.587; }
-                      43.3% { stroke-dashoffset: 0; }
-                      88% { stroke-dashoffset: 0; }
-                      100% { stroke-dashoffset: 214.587; }
-                    }
-                    .animated-line1 { stroke-dasharray: 238.334; animation: drawLine1 6.7s ease-in-out infinite both; }
-                    .animated-line2 { stroke-dasharray: 194.654; animation: drawLine2 6.7s ease-in-out infinite both; }
-                    .animated-line3 { stroke-dasharray: 214.587; animation: drawLine3 6.7s ease-in-out infinite both; }
-                  </style>
-                </defs>
-                <rect x="7" y="96.941" width="675.759" height="433.037" rx="36.393" ry="36.393" fill="none" stroke="#111" stroke-linecap="round" stroke-miterlimit="10" stroke-width="14"/>
-                <circle cx="44.242" cy="133.408" r="9.419" fill="#111"/>
-                <circle cx="76.356" cy="133.408" r="9.419" fill="#494949"/>
-                <circle cx="108.47" cy="133.408" r="9.419" fill="#727272"/>
-                <g>
-                  <path d="M221.96,303.949l20.238-33.027c-9.06,14.749-18.12,29.498-27.18,44.247-1.831,2.897-3.651,4.662-5.822,6.466-1.037.918-3.756,2.549-3.396-.08.294-1.631,1.431-3.16,2.277-4.578.762-1.151,1.393-3.412-.732-3.217-2.528.231-3.921,2.612-5.75,4.568-.933,1.052-1.683,2.12-2.625,3.18-2.253,2.403-6.187,6.835-9.14,7.331-1.378.22-2.025-1.131-1.727-2.352.102-.528.302-1.027.562-1.516,3.454-5.838,9.852-8.866,15.872-12.004,1.835-.957,1.884-.962,2.11-1.081,1.633-.859,2.58-1.866,1.751-2.828-2.372-2.754-14.247,3.134-16.792,4.991-1.148.769-2.21,1.611-3.265,2.491-3.282,2.732-6.195,6.164-8.499,9.532-.418.58-.882,1.152-1.411,1.727-2.113,2.306-4.735,4.307-6.781,5.962-1.904,1.661-5.023,3.844-7.147,4.392-5.565,1.551-4.77-3.854-2.414-7.986,1.441-2.783,3.435-5.259,6.389-6.57.974-.486,2.488-.118,2.017,1.202-.233.645-.75,1.426-.769,2.13-.098,1.129.957,1.464,1.875,1.128,2.369-.866,4.006-2.983,4.592-4.849.216-.687.633-1.752-.147-3.087-.496-.85-1.418-1.541-2.423-1.756-8.024-1.662-18.364,7.847-21.808,16.721-1.627,4.192-7.773,7.495-2.137,7.732,1.835.077,1.826.193,2.651.641.919.446,1.776.965,2.806,1.164,1.491.288,2.864.44,4.343.087,6.588-1.527,13.186-6.441,17.961-11.093.662-.495,1.851-1.53,2.558-.609,2.235,5.265,8.658,2.38,12.301-.295,1.314-.97,2.999-2.631,4.401-3.171,1.266-.53,2.056.312,2.759.911,1.954,1.667,3.242,1.049,7.172-1.78,2.08-1.497,4.033-3.453,5.811-5.228.438-.397.818-.916,1.326-1.204.903-.447,1.948.965,2.698,1.558.912.72,1.958,1.028,3.034,1.112,1.531-.002,3.126-.347,4.526-.892,1.463-.626,3.039-1.446,4.462-2.251.455-.257.581-.17.888-.117,6.456,1.008,14.579-6.643,18.723-11.324,1.42-1.604,1.976-2.403,3.136-4.055,1.362-1.939,1.84-2.73,2.757-3.745,1.386-1.542,2.46-.501,2.553,1.431.051,1.067-.468,2.071-.788,2.686-.625,1.198-2.177,2.319-3.393,2.851-2.013.879-4.609,2.342-4.427,4.845.122,1.674,1.959,2.84,3.797,2.142,5.349-2.031,27.384-10.417,29.307-11.517,1.231-.704,2.242-1.607,2.863-3.115,1.015-2.465.09-5.025.058-4.88-.72,3.3-2.15,4.164-3.632,4.982-.846.467-2.222,1.061-2.784,1.281-13.055,5.121-14.386,5.304-15.283,4.084-.612-.831.234-2.416.521-3.794.153-.738.256-1.407.057-2.156-.959-3.616-4.351-4.26-2.52-9.419.769-2.167,2.998-3.971,2.345-5.63-.124-.314-.391-.62-1.143-.667-.981-.061-2.665.938-4.312,3.786-1.514,2.62-1.216,2.271-2.638,4.902-1.697,3.139-4.217,7.223-6.308,10.107-2.394,3.223-5.794,7.022-9.706,9.4-.908.568-1.598.542-2.156.177-.586-.403-.058-1.409.341-2.692.722-2.319.761-4.609-1.364-5.895-.815-.493-.844-.442-1.638-.648-1.209-.313-2.472-.142-3.713.028-.387.053-.423.06-.751.112-.423.067-.599-.063-.654-.136,0,0-.323-.287-.023-.891.709-2.07,19.487-31.851,19.487-31.851.952-1.524,1.145-2.297.984-3.041-.165-.766-.956-1.517-2.049-1.535h-.057c-2.036.094-3.239,1.123-4.773,3.45M224.649,319.601c-1.005.499-2.366.947-3.284.615-1.164-.384-1.242-2.125-.837-3.085.526-1.243,1.386-2.369,2.059-3.525.226-.4.434-.8.689-1.216,1.479-2.291,3.387-4.462,5.972-4.993l.035-.006c7.304-.773-.229,10.678-4.633,12.209h-.001Z"/>
-                </g>
-                <g>
-                  <path d="M183.64,266.428c-8.037.091-15.153,2.18-22.439,4.969-6.968,2.682-10.52,3.842-19.364,8.739-12.059,6.677-31.033,21.179-27.52,34.535,2.411,7.409,10.976,9.19,16.705,13.237,4.521,3.133,7.273,7.813,5.788,12.849-2.281,8.429-13.442,14.924-21.489,13.959-2.917-.362-6.068-2.041-6.928-4.974-.559-1.714.306-3.744,1.275-5.27,2.894-4.558,5.61-6.65,4.572-7.718-.174-.179-.352-.345-.832-.459-.859-.205-1.835-.051-2.699.115-10.163,2.205-17.106,16.196-5.962,22.116.993.596,3.047,1.271,3.5,1.398,3.168.889,7.029.511,8.736.354,2.712-.25,3.568-.506,5.7-1.072,1.281-.399,2.379-.851,3.487-1.282,9.119-3.544,21.159-13.566,19.982-25.751-.941-6.417-6.028-10.267-11.682-13.787-3.088-1.981-6.022-2.936-8.314-5.924-1.032-1.214-1.588-2.441-1.675-4.008-.037-3.221,1.547-6.162,3.578-8.579,11.133-13.306,25.805-19.967,41.756-25.626,2.134-.757,3.004-.976,4.57-1.45,5.839-1.765,18.037-3.203,13.713,3.795-2.253,3.647-6.386,7.125-10.064,9.168-3.94,2.189-11.338,5.32-9.524,8.645,1.062,1.947,3.4,1.325,4.716.955,6.52-2.17,11.959-7.056,16.695-12.415,1.351-1.528,3.801-4.658,4.542-6.633,2.444-6.675-4.452-9.644-10.789-9.887h-.036.002Z"/>
-                </g>
-                <line x1="365.448" y1="267.332" x2="603.782" y2="267.332" fill="none" stroke="#000" stroke-linecap="round" stroke-miterlimit="10" stroke-width="10" class="animated-line1"/>
-                <line x1="365.448" y1="313.321" x2="560.102" y2="313.321" fill="none" stroke="#000" stroke-linecap="round" stroke-miterlimit="10" stroke-width="10" class="animated-line2"/>
-                <line x1="365.448" y1="360.353" x2="580.035" y2="360.353" fill="none" stroke="#000" stroke-linecap="round" stroke-miterlimit="10" stroke-width="10" class="animated-line3"/>
-              </svg>
-            </div>
-            <div class="card-content">
-              <p class="card-title">Scabs</p>
-              <p class="card-hook">Building (and selling through) a real storefront — what $8,900 taught me about checkout.</p>
-            </div>
-          </a>
+function rigFrame(P,bodyRoll,dt){
+  fkReset();
+  const rear=P.rear||0, up=Math.max(rear,0)*.95, gather=Math.min(rear,0)*.95;
+  // spine rises about the hips; the neck and head take most of it back so she keeps looking ahead
+  // idle sway rolls the upper body from the lower back; rump, haunches and feet stay put
+  LR[J_.pelvis]=rotX(-up*.62);LR[J_.spine1]=m3(rotX(-up*.22),rotZ(bodyRoll));
+  // chest twist: mostly the chest itself (as before, it moves the front of the body, not the belly by the hind legs)
+  LR[J_.spine2]=m3(rotX(-up*.16),Eul(P.tYaw*.2,P.tPitch*.2,0));LR[J_.chest]=m3(rotX(-gather*.6),Eul(P.tYaw*.8,P.tPitch*.8,0));
+  LR[J_.neck]=m3(rotX(up*.35-gather*.8),Eul(P.yaw*.35,P.pitch*.35,P.roll*.35));LT[J_.neck]=[0,(P.reach||0)*.13,(P.neck||0)*.14+(P.reach||0)*.03];   // nudge: forward into the hand; reach: up into it
+  LR[J_.head]=m3(rotX(up*.48),Eul(P.yaw*.65,P.pitch*.65,P.roll*.65));
+  // ears: the base swings on the existing ear springs; the middle and tip hang a little straighter and follow on
+  // looser springs, so motion travels down the ear and it settles from the root out
+  for(const [s,sx] of [['L',-1],['R',1]]){
+    const E=P.ears;      // test hook: fixed ear angles {Lf,Ls,Rf,Rs, k: mid/tip bend}, no springs
+    const f=P.rest?0:E?E[s+'f']:S['ear'+s+'f'][0], z=P.rest?0:E?(sx<0?-E.Ls:E.Rs):(sx<0?-S.earLs[0]:S.earRs[0]);
+    const mf=P.rest?0:E?f*E.k:spring('e'+s+'mf',f*.75,24,2*.45*Math.sqrt(24),dt), mz=P.rest?0:E?z*E.k:spring('e'+s+'mz',z*.75,24,2*.45*Math.sqrt(24),dt);
+    const tf=P.rest?0:E?mf*E.k:spring('e'+s+'tf',mf*.75,20,2*.4*Math.sqrt(20),dt), tz=P.rest?0:E?mz*E.k:spring('e'+s+'tz',mz*.75,20,2*.4*Math.sqrt(20),dt);
+    LR[JI['ear'+s+'_base']]=m3(rotZ(z),rotX(-f));
+    LR[JI['ear'+s+'_mid']]=m3(rotZ(mz-z),rotX(-(mf-f)));
+    LR[JI['ear'+s+'_tip']]=m3(rotZ(tz-mz),rotX(-(tf-mf)));
+  }
+  // is she on her way down? (smoothed, so the front legs never switch abruptly)
+  const desc=P.desc!==undefined?P.desc:P.rest?0:spring('desc',(S.rear[1]<-.15&&rear>.03)?1:0,150,2*.9*Math.sqrt(150),dt);
+  const Ry_=rotY(P.bodyYaw),rootR=Ry_;
+  const rootT=add(root,[0,liftFor(Math.max(rear,P.lead||0)),0]);
+  const onFloor=p=>add(mv(Ry_,p),root);            // feet and planted paws stay flat on the real floor; only the body sways
+  fk(rootR,rootT);
+  for(const [s,sx] of [['L',-1],['R',1]]){
+    // hind legs: feet stay planted, the knee finds its place (IK)
+    const h=JI['hip'+s],k=JI['knee'+s],a=JI['ankle'+s];
+    const H=jpos(h),A=onFloor(JX[a]),la=len(sub(JX[k],JX[h])),lb=len(sub(JX[a],JX[k]));
+    const nb=norm(cross(sub(JX[k],JX[h]),sub(JX[a],JX[k]))),nw=mv(rootR,nb);
+    const K=ik2(H,A,la,lb,nw,mv(rootR,[0,.3,1]));
+    const Rh=aim(sub(JX[k],JX[h]),sub(K,H),nb,nw),Rk=aim(sub(JX[a],JX[k]),sub(A,K),nb,nw);
+    LR[h]=m3(mT(WR[JP[h]]),Rh);LR[k]=m3(mT(Rh),Rk);LR[a]=m3(mT(Rk),Ry_);
+    // front legs: planted while she sits or gathers; as the chest rises they go limp and dangle on the paw springs
+    const sh=JI['shoulder'+s],el=JI['elbow'+s],wr=JI['wrist'+s];
+    // the forearms go limp and hang as she rises (in step with the rise, not after it); the paw spring only adds
+    // a little swing on top, from her body's motion and the idle sway
+    const rq=((sx<0?P.pawL:P.pawR)||0)/(.9*.78);              // paw spring, in 'rear' units
+    const dangle=sst(0,.25,rear),droop=sst(0,.3,rear),swing=Math.max(-.25,Math.min(.25,rq-rear))*.35;
+    const hang=[rotX(up*.3*dangle+swing*.4),rotX((up*.7+.3)*dangle+swing),rotX(droop+swing*.5)];
+    const Sp=jpos(sh),Wp=onFloor(JX[wr]),a1=len(sub(JX[el],JX[sh])),a2=len(sub(JX[wr],JX[el]));
+    const fb=norm(cross(sub(JX[el],JX[sh]),sub(JX[wr],JX[el]))),fw=mv(rootR,fb);
+    const E=ik2(Sp,Wp,a1,a2,fw,mv(rootR,sub(JX[el],mul(add(JX[sh],JX[wr]),.5))));
+    const Rs=aim(sub(JX[el],JX[sh]),sub(E,Sp),fb,fw),Re=aim(sub(JX[wr],JX[el]),sub(Wp,E),fb,fw);
+    const plant=[m3(mT(WR[JI.chest]),Rs),m3(mT(Rs),Re),m3(mT(Re),Ry_)];
+    // paws can't pass through the floor: as a dangling paw reaches it (dropping back down), it lands and plants
+    const Rsh=m3(WR[JI.chest],hang[0]),Eh=add(Sp,mv(Rsh,sub(JX[el],JX[sh]))),Rel=m3(Rsh,hang[1]);
+    const Wh=add(Eh,mv(Rel,sub(JX[wr],JX[el]))),Rwr=m3(Rel,hang[2]),PEh=add(Wh,mv(Rwr,sub(JX[JI['paw'+s+'_end']],JX[wr])));
+    const lowY=Math.min(Wh[1]-.11,PEh[1]-.05)-onFloor([0,FLOOR,0])[1];   // height of the paw's underside above the floor
+    // rising: the paws peel off the floor at once. Coming back down: she reaches for the floor early, so her front legs are
+    // out (heading for where they'll land) well before she's halfway down, instead of hanging until the last moment
+    const tUp=sst(-.01,.07,rear),tDown=sst(.3,.78,rear);
+    const t=(tUp*(1-desc)+tDown*desc)*sst(.0,.1,lowY);
+    LR[sh]=slerpM(plant[0],hang[0],t);LR[el]=slerpM(plant[1],hang[1],t);LR[wr]=slerpM(plant[2],hang[2],t);
+  }
+  fk(rootR,rootT);
+}
+const boneBuf=new Float32Array(NB*12);
+function uploadBones(u){
+  for(let b=0;b<NB;b++){const j=BJ[b],R=WR[j],T=WT[j],o=b*12;
+    boneBuf[o]=R[0];boneBuf[o+1]=R[1];boneBuf[o+2]=R[2];boneBuf[o+3]=T[0];
+    boneBuf[o+4]=R[3];boneBuf[o+5]=R[4];boneBuf[o+6]=R[5];boneBuf[o+7]=T[1];
+    boneBuf[o+8]=R[6];boneBuf[o+9]=R[7];boneBuf[o+10]=R[8];boneBuf[o+11]=T[2];}
+  gl.uniform4fv(u['uB[0]'],boneBuf);}
 
-        </div>
-      </div>
-    </section>
+/* ---------- state ---------- */
+const S={desc:[0,0],eyeAmt:[0,0],cross:[0,0],lift:[0,0],lead:[0,0],eLmf:[0,0],eLmz:[0,0],eLtf:[0,0],eLtz:[0,0],eRmf:[0,0],eRmz:[0,0],eRtf:[0,0],eRtz:[0,0],pawL:[0,0],pawR:[0,0],rear:[0,0],glX:[0,0],glY:[0,0],body:[0,0],tYaw:[0,0],tPitch:[0,0],yaw:[0,0],pitch:[.05,0],roll:[0,0],earLf:[0,0],earLs:[0,0],earRf:[0,0],earRs:[0,0]};
+const spring=(k,target,stiff,damp,dt)=>{const s=S[k];s[1]+=((target-s[0])*stiff-s[1]*damp)*dt;s[0]+=s[1]*dt;return s[0];};
+const root=[0,0,0], BASE_YAW=-.35;
+const pose={bodyYaw:BASE_YAW,bodyRoll:0,hopY:0,flat:0,crouch:0,yaw:0,pitch:.05,roll:0,neck:0,tYaw:0,tPitch:0};
+const mouse={x:-999,y:-999,lastMove:-99,inside:false};
+let eyeLook={on:false,off:0,until:0,next:2,need:1.4,steady:0,ax:0,ay:0},dbgTgt=null,touchDrop=null,navTarget=null, nextBlink=1.5, blinkT=-1, twitchPhase=0, idleLook=[0,0], idleNext=0;
+let breathPh=0, attn={y:0,p:.05,t:0,hold:.3}, zone={eyeY:-1e9,ppu:1}, nudge=null, crossSide=1, rearPrep=-1, wasRearing=false, rearDwell=0, rearLeave=0, seatTop=null, shake=null, lids=0, lidL=0, lidR=0, leaveT=0, petCenter=[0,0], hold=0, heldWant=null, heldP=0, pet=0, petDwell=0, petAnchor=null, petOff=[0,0], micro=[0,0,0], microNext=0, sniff={on:false,until:0,rate:2,amp:.3};
 
-  </main>
+/* ---------- pose → world: read straight from the skeleton ---------- */
+const PIV=JX[JI.head], NOSE=RIG.nose;
+function headToWorld(l){return carry(JI.head,add(PIV,l));}   // a point given relative to the head pivot, as it sits now
+rigFrame(REST_POSE,0,0);
 
-  <script>
-    // Card reveal — desktop only, respects reduced-motion
-    if (window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const cards = Array.from(document.querySelectorAll('.card'));
-
-      cards.forEach(card => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(28px)';
-      });
-
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-
-        cards.forEach((card, i) => {
-          setTimeout(() => {
-            card.style.transition = 'opacity 560ms ease, transform 560ms ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-            // Clear inline styles after animation so hover works normally
-            setTimeout(() => { card.style.cssText = ''; }, 600);
-          }, i * 130);
-        });
-      }, { threshold: 0.15 });
-
-      const workSection = document.getElementById('work');
-      if (workSection) observer.observe(workSection);
+/* ---------- input ---------- */
+addEventListener('pointermove',e=>{Object.assign(mouse,{x:e.clientX,y:e.clientY,lastMove:performance.now()/1000,inside:true});},{passive:true});
+document.addEventListener('pointerleave',()=>{mouse.inside=false;});
+let spin=0,spinV=0,spinRest=0,spinFree=false,drag=null;
+addEventListener('pointerdown',e=>{if(e.target.closest('nav,button'))return;
+  if(pet>.5){
+    const busy=(shake&&shake.t<1.5)||(nudge&&nudge.t<.95);
+    if(!busy){
+      if(e.clientY<zone.eyeY-.06*zone.ppu)nudge={t:0};                 // click on her forehead: she nudges up into your hand
+      else shake={t:0,dir:Math.random()<.5?-1:1};                       // elsewhere on her head: a slow happy head shake
     }
+    return;}
+  drag={x:e.clientX,s:spin};});
+addEventListener('pointermove',e=>{if(!drag)return;
+  const now=performance.now()/1000,ns=drag.s+(e.clientX-drag.x)*.008,dtm=Math.max(now-(drag.t||now-.016),.004);
+  drag.v=(drag.v||0)*.6+((ns-spin)/dtm)*.4; drag.t=now; spin=ns;});
+addEventListener('pointercancel',()=>{drag=null;});
+addEventListener('pointerup',()=>{
+  if(drag){ // let go: she keeps turning with the flick's momentum, coasts down, then settles back
+    const stale=performance.now()/1000-(drag.t||0)>.08;
+    spinV=stale?0:Math.max(-14,Math.min(14,drag.v||0));spinFree=Math.abs(spinV)>.4;spinRest=0;}
+  drag=null;});
+document.querySelectorAll('nav a.nl').forEach(a=>{
+  a.addEventListener('pointerenter',()=>{navTarget=a;});
+  a.addEventListener('pointerleave',()=>{if(navTarget===a)navTarget=null;});
+  a.addEventListener('focus',()=>{navTarget=a;});a.addEventListener('blur',()=>{if(navTarget===a)navTarget=null;});
+  a.addEventListener('click',e=>{if(a.getAttribute('href').startsWith('#'))e.preventDefault();});
+});
+document.addEventListener('contact:look',e=>{navTarget=e.detail;});
+document.addEventListener('contact:copied',()=>{if(!reduceMotion){S.earRf[1]-=1.4;S.earLf[1]-=.6;}});   // Mazzy notices: one small ear flick
 
-    // Hamburger
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.querySelector('.mobile-menu');
+/* ---------- main loop: she watches the cursor ---------- */
+let last=performance.now()/1000;const t0=last;
+let arrivedAt, greeted=false;
+function frame(){
+  const now=performance.now()/1000,dt=Math.min(now-last,1/30);last=now;const t=now-t0;
+  const idleFor=now-mouse.lastMove;
+  // springs: crit = no overshoot (for things that should just arrive); soft = a touch under-damped,
+  // so flesh-and-blood parts overshoot very slightly and settle, instead of stopping like a machine
+  const crit=(k,target,stiff,dt)=>spring(k,target,stiff,2*Math.sqrt(stiff),dt);
+  const soft=(k,target,stiff,zeta,dt)=>spring(k,target,stiff,2*zeta*Math.sqrt(stiff),dt);
+  // smooth organic noise (layered, non-repeating) instead of sine waves for anything idle
+  const N=(x,s)=>{const n1=v=>{const i=Math.floor(v),f=v-i,u=f*f*(3-2*f),h=j=>{const r=Math.sin(j*127.1+s*311.7)*43758.5453;return r-Math.floor(r);};return h(i)*(1-u)+h(i+1)*u;};
+    return (n1(x)*.6+n1(x*2.13+5.2)*.3+n1(x*4.71+1.7)*.1)*2-1;};
+  // standing up to sniff: if the cursor stays well above her head for a moment, she rises onto her
+  // hind legs, stretches up toward it and sniffs, then sinks back down once it moves away
+  // judged against where her head sits at rest (not where she's currently looking), so looking up doesn't move the goalposts
+  if(S.rear[0]<.03||!seatTop){const hp=project(add(RY([0,.86,.45],pose.bodyYaw),root)),cp=project(add(RY([0,.4,.45],pose.bodyYaw),root));seatTop=[cp[0],hp[1],.5*pxPerUnit(cp[2])];}
+  const aboveHer=mouse.inside&&idleFor<8&&!drag&&mouse.y<seatTop[1]-seatTop[2]*(S.rear[0]>.2?.1:.45)&&Math.abs(mouse.x-seatTop[0])<seatTop[2]*(S.rear[0]>.2?2.4:1.6);
+  // cursor on her head while she's up: she sits back down (that touch doesn't start petting)
+  const ch=project(headToWorld([0,.45,.15])),chr=.5*pxPerUnit(ch[2]);
+  const toPet=S.rear[0]>.05&&mouse.inside&&Math.hypot((mouse.x-ch[0])/.97,mouse.y-ch[1])<chr*.85&&mouse.y>ch[1]-chr*.35;   // on her face/forehead, not just above her
+  // after that touch she stays down while your hand stays where it was: she won't pop straight back up into it, and petting
+  // only starts once you move onto her head afresh. Moving on (or leaving the page) frees her; standing again also waits a second.
+  if(toPet&&!touchDrop)touchDrop={t:0,ax:0,ay:0,anchored:false,moved:false};
+  if(touchDrop){const d=touchDrop;d.t+=dt;
+    if(!d.anchored&&d.t>.45&&S.rear[0]<.1){d.anchored=true;d.ax=mouse.x;d.ay=mouse.y;}   // where the hand is once she has sat down
+    if(!mouse.inside||(d.anchored&&Math.hypot(mouse.x-d.ax,mouse.y-d.ay)>.6*chr))d.moved=true;
+    if(d.moved&&d.t>1&&!toPet)touchDrop=null;}
+  const down=toPet||!!touchDrop;
+  rearDwell=aboveHer&&!down?rearDwell+dt:0;
+  rearLeave=aboveHer&&!down?0:rearLeave+dt;
+  const rearing=(rearDwell>.7||(S.rear[0]>.2&&rearLeave<.2))&&!down&&pet===0&&!reduceMotion;
+  if(rearing&&!wasRearing){rearPrep=0;}wasRearing=rearing;
+  // a brief crouch to load the hind legs, then the push up
+  let rearT=rearing?.78:0,liftT=rearing?.08:0;
+  if(rearPrep>=0){rearPrep+=dt;if(rearPrep<.2){rearT=-.05;liftT=-.05;}else rearPrep=-1;}
+  soft('rear',rearT,rearing?(rearPrep>=0?40:7):(down?22:18),rearPrep>=0?1:.85,dt);   // dropping back down is quicker than rising
+  crit('lead',rearT,rearing?(rearPrep>=0?50:16):(down?26:24),dt);   // hind legs push faster than the spine unfolds (drives the hip lift)
+  const rear=S.rear[0];window.toPetNow=down;
+  // front paws trail the body: they lift off a beat late, hang relaxed, sway a touch, and land last
+  const pawBase=Math.max(0,rear)*.9;
+  const sway=Math.max(0,rear-.4)*.12;
+  // loose, slightly under-damped springs so the paws swing a little as her body moves, and the body's own motion flicks them
+  const kick=-S.rear[1]*.12;
+  spring('pawL',pawBase*.78+kick+N(t*.9,1)*sway*1.5,20,4,dt);
+  spring('pawR',pawBase*.78+kick*.9+N(t*.85,2)*sway*1.5,18,3.7,dt);
+  const headW=headToWorld([0,.45,.15]);
+  let tgt;
+  if(navTarget){const r=navTarget.getBoundingClientRect(),rr=ray(r.left+r.width/2,r.top+r.height/2);tgt=add(RO,mul(rr,(headW[2]+1.4-RO[2])/rr[2]));}
+  else if(mouse.inside){const rr=ray(mouse.x,mouse.y);tgt=add(RO,mul(rr,(headW[2]+1.1-RO[2])/rr[2]));}
+  else tgt=add(headW,[0,0,2]);
+  // when nothing is happening she stays with you but glances around now and then, easing between looks
+  if((idleFor>3||!mouse.inside)&&!navTarget&&pet<.05){
+    if(t>idleNext&&!reduceMotion){const away=Math.random()<.55;
+      idleLook=away?[(Math.random()-.5)*1.3,(Math.random()-.4)*.5]:[0,0];idleNext=t+(away?1.2+Math.random()*1.8:2.5+Math.random()*3.5);}
+  }else{idleLook=[0,0];idleNext=t+1.5+Math.random()*2;}
+  crit('glX',idleLook[0],2.6,dt);crit('glY',idleLook[1],2.6,dt);
+  tgt=add(tgt,[S.glX[0]*1.6,S.glY[0]*1.6,0]);dbgTgt=tgt;
+  // resting the cursor on her head: she lowers it into your hand and closes her eyes
+  const hs=project(headW), hr=.5*pxPerUnit(hs[2]), ns=project(headToWorld(sub(NOSE,PIV)));
+  // petting starts anywhere on her head except the outer edge, after a brief rest (a quick pass won't trigger it).
+  // While she's being pet, 'on her head' is judged against where her head was when it started,
+  // not where your hand has pulled it, so leaving her head always lets go at once.
+  if(pet<.01)petCenter=[hs[0],hs[1]];
+  const hc=pet>0?petCenter:hs;
+  const dHead=Math.hypot((mouse.x-hc[0])/.97,(mouse.y-hc[1])*(mouse.y>hc[1]?.82:1));   // a little taller below to reach her cheeks   // narrower than her head with ears
+  // start zone: her head, eyes and upper cheeks, not her nose or ears
+  const ppu=pxPerUnit(hs[2]);
+  const eyeY=[1,-1].map(s=>project(headToWorld(sub([s*.3,.36,.77],PIV)))[1]).reduce((a,b)=>a+b)/2;
+  // her head down to a little below the eyes (upper cheeks), but never the nose
+  zone={eyeY,ppu};
+  const inHead=S.rear[0]<.1&&mouse.inside&&!(touchDrop&&!touchDrop.moved)&&dHead<hr&&mouse.y<eyeY+.14*ppu&&Math.hypot(mouse.x-ns[0],mouse.y-ns[1])>.13*ppu;
+  petDwell=inHead?petDwell+dt:0;
+  const holding=pet>.05&&mouse.inside&&dHead<hr*1.05;   // a resting hand keeps her settled, however long it stays
+  const onHead=(petDwell>.12)||holding;
+  // easing in while she settles; the moment you leave her head she's back to normal (her head still moves smoothly via its springs)
+  if(onHead){pet+=(1-pet)*(1-Math.exp(-dt*2.6));leaveT=0;}
+  else if(pet>0&&(leaveT+=dt)<.08){/* brief grace at the edge */}
+  else pet=0;
+  // while petted her head sticks to your hand a little: it follows the cursor's movement,
+  // and the "grip" point slowly catches up so long strokes keep working
+  if(onHead){
+    if(!petAnchor)petAnchor=[mouse.x,mouse.y];
+    petAnchor[0]+=(mouse.x-petAnchor[0])*(1-Math.exp(-dt*.5));
+    petAnchor[1]+=(mouse.y-petAnchor[1])*(1-Math.exp(-dt*.5));
+    petOff=[Math.max(-1,Math.min(1,(mouse.x-petAnchor[0])/hr)),Math.max(-1,Math.min(1,(mouse.y-petAnchor[1])/hr))];
+  }else{petAnchor=null;petOff=[petOff[0]*Math.exp(-dt*3),petOff[1]*Math.exp(-dt*3)];}
+  const dir=sub(tgt,headW);
+  let rawWant=Math.atan2(dir[0],dir[2])-(BASE_YAW+spin);
+  while(rawWant>Math.PI)rawWant-=2*Math.PI;while(rawWant<-Math.PI)rawWant+=2*Math.PI;
+  rawWant=Math.max(-1.25,Math.min(1.25,rawWant));
+  let rawP=Math.max(-.32,Math.min(.38,-Math.atan2(dir[1],Math.hypot(dir[0],dir[2]))));
+  // animals don't track a moving point pixel-perfectly: attention jumps to where it is, holds, then
+  // re-targets once it has moved far enough or a moment has passed. The head springs blend those jumps
+  // into quick, organic turns with tiny pauses between them.
+  attn.t+=dt;
+  const off=Math.hypot(rawWant-attn.y,(rawP-attn.p)*1.3);
+  if(off>.32||(off>.05&&attn.t>attn.hold)||pet>0||hold>.05){attn.y=rawWant;attn.p=rawP;attn.t=0;attn.hold=.16+Math.random()*.38;}
+  let want=attn.y;
+  // looking with one eye: her eyes sit on the sides of her head and she has a blind spot right in front of her nose,
+  // so for a long look (you keep still) or a close one (near her face) she turns side-on and studies you with one eye.
+  // She goes back to nose-first when your hand moves away, when you pet her, or when she stands up to sniff.
+  {const drift=Math.hypot(rawWant-eyeLook.ax,(rawP-eyeLook.ay)*1.3);
+   if(drift>.3){eyeLook.ax=rawWant;eyeLook.ay=rawP;eyeLook.steady=0;}else eyeLook.steady+=dt;
+   const near=mouse.inside&&!navTarget&&dHead>hr*1.05&&dHead<hr*2.4;
+   const allowed=(mouse.inside||navTarget)&&pet===0&&S.rear[0]<.1&&hold<.05&&!drag&&!idleLook[0]&&!idleLook[1]&&!reduceMotion;
+   if(!allowed||drift>.3){if(eyeLook.on){eyeLook.on=false;eyeLook.next=t+.8+Math.random()*1.5;}}
+   else if(!eyeLook.on&&t>eyeLook.next&&eyeLook.steady>(near?.45:eyeLook.need)){
+     const depth=.6+Math.random()*.25;                           // how far side-on: the eye ends up within ~10-25 degrees of you
+     eyeLook.off=Math.abs(want-depth)<Math.abs(want+depth)?-depth:depth;   // the eye that needs the smaller turn
+     eyeLook.on=true;eyeLook.until=t+1.6+Math.random()*2.4;}
+   if(eyeLook.on&&t>eyeLook.until){eyeLook.on=false;eyeLook.next=t+1.5+Math.random()*3;eyeLook.need=1+Math.random()*1.5;eyeLook.steady=0;}
+   soft('eyeAmt',eyeLook.on?1:0,5,.8,dt);
+   want+=S.eyeAmt[0]*eyeLook.off;}
+  // when your cursor is over her head she holds still instead of trying to look at it,
+  // so the forehead stays put while you reach for it
+  const overHead=pet>0?onHead:mouse.inside&&dHead<hr*1.05;
+  if(overHead)hold+=(1-hold)*(1-Math.exp(-dt*8));else hold=0;   // off her head: she looks at the cursor again right away
+  if(hold<.05||!heldWant)heldWant=[want,null];
+  want=want*(1-hold)+heldWant[0]*hold;
+  let lookP=attn.p;
+  if(hold<.05)heldP=lookP;
+  lookP=lookP*(1-hold)+heldP*hold;
+  const wantP=lookP*(1-pet)+.425*pet;   // ~24° head dip while petted (the skeleton keeps her head level when she stands)
+  // the turn is shared: the whole body swivels most of the way, the neck carries some,
+  // and the head finishes the turn on top. Each joint is slower than the one above it,
+  // so the head leads and the body follows, as an animal does.
+  const amb=reduceMotion?0:1;   // reduced motion: she sits still until you touch her
+  micro=[N(t*.55,3)*.045*amb,N(t*.5,4)*.035*amb,N(t*.4,5)*.03*amb];          // otherwise never quite still
+  const body=soft('body',want*.55,3.2,.9,dt);
+  const rest=want-body;
+  const tY=soft('tYaw',rest*.35,9,.8,dt), tP=soft('tPitch',wantP*.3,9,.8,dt);
+  const k=reduceMotion?14:30;
+  soft('yaw',Math.max(-.45,Math.min(.45,rest-tY))+micro[0]*(1-pet)+petOff[0]*.51*pet,k*(1+pet*.6),.72,dt);
+  soft('pitch',Math.max(-.25,Math.min(.3+pet*.1,wantP-tP))+micro[1]*(1-pet)+petOff[1]*.3*pet,k*(1+pet*.6),.75,dt);
+  // a curious tilt toward where she's looking, plus a slow idle sway
+  soft('roll',-S.yaw[0]*.22*(1-pet*.7)-S.yaw[1]*.02+micro[2]*(1-pet)-petOff[0]*.08*pet,16*(1+pet*.6),.65,dt);
+  // head shake: a slow, fluid wiggle (about 1.5 swings over ~1.6 s) that eases in and out; ears flop through it
+  let shR=0,shY=0,shP=0,nuN=0;
+  if(shake&&!reduceMotion){shake.t+=dt;const D=1.6,u=Math.min(shake.t/D,1);
+    const env=Math.pow(Math.sin(Math.PI*u),1.6)*(1-.35*u);
+    const w=Math.sin(2*Math.PI*1.55*u)*shake.dir;
+    shR=.13*env*w; shY=.06*env*w; shP=-.035*Math.pow(Math.sin(Math.PI*u),2);
+    if(u>=1)shake=null;}
+  // nudge: over one second she pushes her head up and forward into your hand, then settles back
+  if(nudge){nudge.t+=dt;const u=Math.min(nudge.t/1.0,1);
+    const env=Math.pow(Math.sin(Math.PI*Math.pow(u,.8)),2);           // quick-ish rise, slower settle
+    shP+=-.22*env*(reduceMotion?.4:1); nuN=.55*env*(reduceMotion?.4:1);
+    if(u>=1)nudge=null;}
+  // after a drag-spin she settles back to her resting angle (smooth, no overshoot, ~0.7 s)
+  if(!drag){
+    if(spinFree){spinV*=Math.exp(-dt*1.6);spin+=spinV*dt;                 // coasting, like a wheel with a little friction
+      if(Math.abs(spinV)<.9){spinFree=false;spinRest=Math.round(spin/(2*Math.PI))*2*Math.PI;}}   // nearest full turn
+    else{const ks=9;spinV+=(-(spin-spinRest)*ks-spinV*2*Math.sqrt(ks))*dt;spin+=spinV*dt;
+      if(Math.abs(spin-spinRest)<1e-3&&Math.abs(spinV)<1e-3){spin=0;spinRest=0;spinV=0;}}
+  }
+  Object.assign(pose,{rear,lead:S.lead[0],pawL:S.pawL[0],pawR:S.pawR[0],bodyRoll:0,bodyYaw:BASE_YAW+spin+body,yaw:S.yaw[0]+shY,pitch:S.pitch[0]+shP,roll:S.roll[0]+shR,tYaw:tY,tPitch:tP,neck:nuN});
 
-    hamburger.addEventListener('click', () => {
-      const isOpen = hamburger.classList.toggle('is-open');
-      mobileMenu.classList.toggle('is-open');
-      hamburger.setAttribute('aria-expanded', isOpen);
-      hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Menu');
-    });
+  // ears hang with gravity and lag behind the head
+  const fwdT=-S.pitch[0]*.32;   // ears hang from the head, which stays level when she stands
+  const inertY=S.yaw[1]*.05, inertP=S.pitch[1]*.06;            // ears lag the head's motion, then swing back
+  spring('earRf',fwdT+inertP+N(t*.7,7)*.02*amb,30,4.2,dt);spring('earLf',fwdT+inertP+N(t*.7,8)*.02*amb,28,4,dt);
+  spring('earRs',-pose.roll*.55-inertY+N(t*.6,9)*.02*amb,32,4.4,dt);spring('earLs',pose.roll*.55-inertY+N(t*.6,10)*.02*amb,30,4.2,dt);
 
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('is-open');
-        mobileMenu.classList.remove('is-open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.setAttribute('aria-label', 'Menu');
-      });
-    });
+  if(pet>0||lids>.03)nextBlink=Math.max(nextBlink,t+1.5);   // no extra blinks around petting
+  if(t>nextBlink&&!reduceMotion){blinkT=0;nextBlink=t+2.5+Math.random()*4;}
+  // petted: both eyes close. A touch near the eyes also closes them (both together, as rabbits squint).
+  const eR=.11*pxPerUnit(hs[2]);
+  const onEyeS=s=>{const e=project(headToWorld(sub([s*.3,.36,.77],PIV)));return mouse.inside&&(pet>0||dHead<hr)&&Math.hypot(mouse.x-e[0],mouse.y-e[1])<eR;};
+  const base=pet>.2?.95:0;   // petted: eyes drift fully shut
+  const touchEye=onEyeS(1)||onEyeS(-1);
+  const tR=touchEye?.97:base, tL=tR;   // rabbits squint both eyes together
+  lidR+=(tR-lidR)*(1-Math.exp(-dt*(tR>lidR?(tR>.9?5:3.4):2.6)));   // a touch near the eyes closes them a bit quicker
+  lidL+=(tL-lidL)*(1-Math.exp(-dt*(tL>lidL?(tL>.9?5:3.4):2.6)));
+  lids=Math.max(lidL,lidR);
+  const ease=x=>x*x*(3-2*x);
+  let blinkL=ease(lidL),blinkR=ease(lidR),blink=0;
+  if(blinkT>=0){blinkT+=dt;const bt=Math.min(blinkT/.24,1);blink=Math.pow(Math.sin(bt*Math.PI),.8);blinkL=Math.max(blinkL,blink);blinkR=Math.max(blinkR,blink);if(blinkT>.24)blinkT=-1;}
+  breathPh+=dt*2*Math.PI*(.62+.12*N(t*.2,11)+Math.max(0,rear)*.3);
+  const breath=Math.sin(breathPh)*amb;
+  // nose: random sniff bursts (fast, uneven) separated by calm stretches
+  if(t>sniff.until){
+    sniff.on=!sniff.on;
+    if(rear>.3&&!window.toPetNow)sniff.on=true;
+    if(sniff.on){sniff.until=t+.6+Math.random()*1.4;sniff.rate=(rear>.3?3:2.4)+Math.random()*1.2;sniff.amp=(rear>.3?.85:.55)+Math.random()*.3;}
+    else{sniff.until=t+.9+Math.random()*2.6;sniff.rate=.9+Math.random()*.6;sniff.amp=.18;}
+  }
+  const prev=twitchPhase;
+  sniff.r=(sniff.r||sniff.rate)+(sniff.rate-(sniff.r||sniff.rate))*(1-Math.exp(-dt*4));
+  twitchPhase+=dt*sniff.r*Math.PI*2;
+  if(Math.floor(prev/(2*Math.PI))!==Math.floor(twitchPhase/(2*Math.PI)))sniff.cyc=.8+Math.random()*.35;
+  const ph=(twitchPhase%(2*Math.PI))/(2*Math.PI);
+  const pulse=ph<.35?Math.sin(ph/.35*Math.PI*.5):Math.cos((ph-.35)/.65*Math.PI*.5);   // quick up, slower down
+  sniff.a=(sniff.a||0)+(sniff.amp*(sniff.cyc||1)-(sniff.a||0))*(1-Math.exp(-dt*5));
+  const tw=(pulse*2-1)*sniff.a*(1-pet*.85)*amb;
+  const hopY=0,chew=0,bodyRoll=(-S.body[1]*.05+N(t*.25,6)*.012*amb)*(1-Math.max(0,rear));
 
-    // Contact modal
-    const contactModal = document.getElementById('contact-modal');
+  /* ---------- render ---------- */
+  const L=layout();
+  gl.enable(gl.DEPTH_TEST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,cols*2,rows*2);gl.clearColor(0,0,0,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(mesh.p);bindMesh();const u=mesh.u;
+  gl.uniform2f(u.uRes,W,H);gl.uniform2f(u.uOff,L.offX*DPR,L.offY*DPR);gl.uniform1f(u.uScale,L.scale);
+  gl.uniform3fv(u.uRo,RO);gl.uniform3fv(u.uRight,RIGHT);gl.uniform3fv(u.uUp,UP);gl.uniform3fv(u.uFwd,FWD);gl.uniform1f(u.uF,F);
+  rigFrame(pose,bodyRoll,dt);uploadBones(u);
+  gl.uniform1f(u.uBreath,breath);gl.uniform1f(u.uTwitch,tw);gl.uniform1f(u.uChew,chew);gl.uniform1f(u.uBlinkL,blinkL);gl.uniform1f(u.uBlinkR,blinkR);
+  gl.uniform1f(u.uTime,t*amb);
+  gl.drawElements(gl.TRIANGLES,RIG.ni,gl.UNSIGNED_SHORT,0);
+  gl.disable(gl.DEPTH_TEST);
+  {
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);
+    gl.useProgram(glyph.p);bindQuad();const g=glyph.u;
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,inkTex);gl.uniform1i(g.uInk,0);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.uniform1i(g.uAtlas,1);
+    gl.uniform2f(g.uCellPx,cpw,cph);gl.uniform2f(g.uGrid,cols,rows);gl.uniform1f(g.uN,RAMP.length);
+    gl.uniform3f(g.uBg,228/255,227/255,224/255);gl.uniform3f(g.uFg,17/255,17/255,16/255);
+    if(arrivedAt===undefined&&window.textIn)arrivedAt=t;   // she is last, after the text
+    const arrived=reduceMotion||window.skipIntro?1:arrivedAt===undefined?0:Math.min((t-arrivedAt)/1.8,1);
+    gl.uniform1f(g.uIn,arrived);
+    if(arrived===1&&!greeted){greeted=true;if(!reduceMotion&&!window.skipIntro)shake={t:0,dir:1};}   // hello: a slow head shakegl.uniform1f(g.uTick,Math.floor(t*16)%97);
+    gl.uniform2f(g.uMid,W/2+L.offX*DPR,H/2+L.offY*DPR);gl.uniform2f(g.uRad,H/L.scale*.32,H/L.scale*.44);
+    if(arrived>0)gl.drawArrays(gl.TRIANGLES,0,3);
+    else{gl.clearColor(228/255,227/255,224/255,1);gl.clear(gl.COLOR_BUFFER_BIT);}   // not her turn yet
+  }
+  requestAnimationFrame(frame);
+}
 
-    function openContact() {
-      hamburger.classList.remove('is-open');
-      mobileMenu.classList.remove('is-open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      hamburger.setAttribute('aria-label', 'Menu');
-
-      const panel = contactModal.querySelector('.contact-modal-panel');
-      if (window.innerWidth >= 768) {
-        const trigger = document.querySelector('.nav .contact-trigger');
-        const rect = trigger.getBoundingClientRect();
-        panel.style.cssText = `position:fixed;top:${rect.bottom + 14}px;right:${window.innerWidth - rect.right}px;left:auto;margin:0;`;
-      } else {
-        const rect = hamburger.getBoundingClientRect();
-        panel.style.cssText = `position:fixed;top:${rect.bottom + 14}px;right:${window.innerWidth - rect.right}px;left:auto;margin:0;`;
-      }
-      contactModal.classList.add('is-dropdown');
-      setTimeout(() => document.addEventListener('click', closeOnOutsideClick), 0);
-
-      contactModal.classList.add('is-open');
-    }
-
-    function closeOnOutsideClick(e) {
-      if (!contactModal.querySelector('.contact-modal-panel').contains(e.target)) {
-        closeContact();
-      }
-    }
-
-    function closeContact() {
-      contactModal.classList.remove('is-open', 'is-dropdown');
-      contactModal.querySelector('.contact-modal-panel').style.cssText = '';
-      document.removeEventListener('click', closeOnOutsideClick);
-    }
-
-    document.querySelectorAll('.contact-trigger').forEach(el => {
-      el.addEventListener('click', openContact);
-    });
-
-    contactModal.querySelector('.contact-modal-backdrop').addEventListener('click', closeContact);
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeContact();
-    });
-  </script>
+addEventListener('resize',resize);
+const fontsReady=document.fonts?Promise.race([document.fonts.load('400 11px "JetBrains Mono"'),new Promise(r=>setTimeout(r,1200))]):Promise.resolve();
+fontsReady.then(()=>{resize();requestAnimationFrame(frame);});
+}
+});
+</script>
+<script src="/contact.js?v=28"></script>
 </body>
 </html>

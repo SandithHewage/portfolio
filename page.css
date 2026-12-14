@@ -1,0 +1,49 @@
+/* inner pages (/work, /playground). Tokens mirror index.html: change both together. */
+:root{
+  --bone:#E4E3E0;--ink:#111110;--meta:#4D4B47;
+  --edge:clamp(1.25rem,3.4vw,3.5rem);                 /* the same inset on every side */
+  --fs-l:clamp(1.375rem,min(max(2.4vw,1.5rem),6vh),2.75rem);--lh-l:1.1;     /* name and nav */
+  --fs-meta:.875rem;--ls-meta:.04em;                /* tagline and index numbers */
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;
+  --ease-out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bone);color:var(--ink)}
+body{font-family:"Inter Variable","Inter",system-ui,sans-serif;font-weight:200;-webkit-font-smoothing:antialiased;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:var(--edge)}
+a{color:inherit;text-decoration:none}
+.name:focus-visible{outline:.125rem solid var(--ink);outline-offset:var(--s1)}
+.name{align-self:flex-start;font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:-.02em;text-transform:uppercase;font-weight:400}
+main{flex:1}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+h1{margin-left:auto;font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:-.02em;text-transform:uppercase;font-weight:200}
+/* bottom bar: contact left, year right */
+.bottom{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center}
+nav{font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:-.02em;text-transform:uppercase}
+nav{justify-self:start}
+nav .reach,nav .hint{letter-spacing:var(--ls-meta)}
+.meta,footer{font:400 var(--fs-meta)/1.4 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);text-transform:none}
+.name{transition:font-weight .1s var(--ease-out)}
+.name:hover,.name:focus-visible{font-weight:600}
+@media (max-width:759px){
+  nav{font-size:1.25rem}
+  nav .row{position:relative}
+  nav .reach{position:absolute;left:0;bottom:calc(100% + var(--s2));margin-left:0}   /* buttons open upward, clear of Next */
+}
+/* the name, with its exponent. The hidden copy reserves the bold width so the exponent never shifts on hover */
+.name{display:inline-flex;align-items:flex-start;gap:var(--s4)}
+.who{display:inline-flex;flex-direction:column;white-space:nowrap}
+.who::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:600}
+.name sup{font:400 .8125rem/1 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);text-transform:none;white-space:nowrap;position:static;margin-top:calc(var(--fs-l) * .187 - .11rem)}   /* same size, gap and cap alignment as the home nav numbers */
+.name sup{opacity:0;transform:translateX(calc(-1 * var(--s1)));transition:opacity .1s var(--ease-out),transform .1s var(--ease-out)}
+.name:hover sup,.name:focus-visible sup{opacity:1;transform:none}
+@media (hover:none){.name sup{display:none}}
+@media (max-width:759px){.name sup{display:none}}   /* invisible until hover, but it still took width and pushed the page title onto a second line */
+footer{justify-self:end}
+/* phones: a larger tap area around the small text links, without changing how they look */
+@media (max-width:759px){
+  .name,.case header .section,nav a.nl,.full a{position:relative}
+  .name::after,.case header .section::after,nav a.nl::after,.full a::after{content:"";position:absolute;inset:-.5625rem -.25rem}
+}
+body.playground{background:transparent}
+#ripples{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent 4rem,#000 13rem,#000 calc(100% - 13rem),transparent calc(100% - 4rem));mask-image:linear-gradient(transparent 4rem,#000 13rem,#000 calc(100% - 13rem),transparent calc(100% - 4rem))}   /* clear behind the header and bottom text */

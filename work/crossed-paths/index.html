@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4E3E0">
+<title>Crossed Paths: UX Case Study · Sandith Hewage</title>
+<meta name="description" content="UX case study: an app connecting familiar faces at UC San Diego, from student interviews and two prototypes to a 29-person classroom test.">
+<link rel="canonical" href="https://sandith.com/work/crossed-paths/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sandith Hewage">
+<meta property="og:url" content="https://sandith.com/work/crossed-paths/">
+<meta property="og:title" content="Crossed Paths: UX Case Study · Sandith Hewage">
+<meta property="og:description" content="UX case study: an app connecting familiar faces at UC San Diego, from student interviews and two prototypes to a 29-person classroom test.">
+<meta property="og:image" content="https://sandith.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sandith Hewage, UX designer">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/analytics.js?v=2" async></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mono.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=26">
+<link rel="stylesheet" href="/contact.css?v=29">
+<link rel="stylesheet" href="/page.css?v=33">
+<link rel="stylesheet" href="/work/crossed-paths/case.css?v=67">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Crossed Paths: UX case study","description":"UX case study: an app connecting familiar faces at UC San Diego, from student interviews and two prototypes to a 29-person classroom test.","url":"https://sandith.com/work/crossed-paths/","mainEntityOfPage":"https://sandith.com/work/crossed-paths/","image":[{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/overlap.webp","caption":"Crossings list showing usernames, shared spot counts and interests, with an Open to meeting button"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/spot-picker.webp","caption":"Grid of eight campus spots with five selected"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/chat-round-one.webp","caption":"Round one chat with the scripted classmate Kelly"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/chat-round-two.webp","caption":"Round two chat screen with a demo user named Casey"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/host-dashboard.webp","caption":"Host dashboard with session totals and the number of people at each spot"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/crossed-paths/images/feed-names-hidden.webp","caption":"Photo feed where one person in a selfie is labeled someone"}],"author":{"@type":"Person","@id":"https://sandith.com/#person","name":"Sandith Hewage","url":"https://sandith.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sandith.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://sandith.com/work/"},{"@type":"ListItem","position":3,"name":"Crossed Paths","item":"https://sandith.com/work/crossed-paths/"}]}]}</script>
+</head>
+<body class="case">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="name" href="/"><span class="who" data-t="Sandith Hewage">Sandith Hewage</span><sup>return to home</sup></a><a class="section" href="/work/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 1.6L1.6 4.6L4.6 7.6M1.6 4.6H7.6a2.9 2.9 0 0 1 0 5.8H5.6"/></svg><span data-t="Work">Work</span></a></header>
+<main id="content" tabindex="-1">
+  <article>
+    <div class="masthead"><h1>Crossed Paths</h1><span class="chip">Project</span></div>
+    <p class="tagline">Connecting familiar faces across UC San Diego</p>
+    <div class="walkthrough card"><canvas id="glass" data-local aria-hidden="true"></canvas><iframe class="preview" src="/work/crossed-paths/preview/index.html?v=11" title="Crossed Paths app flow, a walkthrough with demo data" tabindex="-1"></iframe><button type="button" class="hold" aria-label="Pause walkthrough"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M4 2.5v7M8 2.5v7"/><path class="i-play" d="M3.5 2.2v7.6L10 6z"/></svg></button></div>
+    <nav class="tabs" aria-label="Case study sections">
+      <a href="#the-problem" data-t="The Problem">The Problem</a>
+      <a href="#the-team" data-t="The Team">The Team</a>
+      <a href="#how-it-works" data-t="How It Works">How It Works</a>
+      <a href="#design-decisions" data-t="Design Decisions">Design Decisions</a>
+      <a href="#outcome" data-t="Outcome">Outcome</a>
+      <a href="#what-id-change" data-t="What I’d Change">What I’d Change</a>
+    </nav>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>At UC San Diego, you can see the same face for weeks and never say hello. Four of the five students we interviewed had noticed campus strangers they don’t speak to. What held them back ranged from social anxiety and bad timing to the unspoken rules of places like the library. We asked how to make that first move feel low-risk. As one tester put it, “I’m just shy so starting conversations is always a struggle.”</p>
+    </section>
+
+    <section id="the-team">
+      <h2>The Team</h2>
+      <p>We were Team 13 in COGS 123: Kelly Lin, Sophie Morikuni, Shana Liu and me. I researched the technology and built both prototypes in React, adding a small serverless backend for the second, with help from AI tools including Claude.</p>
+      <p>My tech research compared what a real product would need with what we had to fake to learn something. A real version would sense coarse campus zones in the background, score each pair from actual overlaps and verify UCSD accounts. We chose a Wizard of Oz prototype instead: a real interface with a faked back end, where only Claude’s chat replies were live. We didn’t need real location data to test how it feels to see that you keep crossing someone’s path and decide whether to connect. In round two, testers and their messages were real, spots were picked by hand, and shared spots and interests replaced the preset match score.</p>
+    </section>
+
+    <section id="how-it-works">
+      <div class="split">
+        <div class="words">
+          <h2>How It Works</h2>
+          <p>Students sign up with a UCSD email address, then pick interests and the campus spots they’ve passed through. The prototype checks the address but does not send a confirmation email. The app shows who shares those spots. In the current version, students see a username, major, interests and profile photo before a match, though anyone can hide their photo or whole profile until they match. After a mutual yes, they also see each other’s first names and can chat or meet for a selfie.</p>
+        </div>
+        <figure>
+          <div class="shots">
+            <div class="frame"><img src="/work/crossed-paths/images/overlap.webp?v=2" width="280" height="606" alt="Crossings list showing usernames, shared spot counts and interests, with an Open to meeting button" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption>Crossings before a match (demo data)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="design-decisions">
+      <div class="split">
+        <div class="words">
+          <h2>Design Decisions</h2>
+          <p><strong>Interest is private until both say yes.</strong> An unanswered tap stays invisible, so it can’t make the next run-in awkward.</p>
+          <p><strong>No live location.</strong> After the first session, one person wrote, “I’d worry that people could track my behavior and eventually track me down.” We show shared places after the fact, and students choose which ones count.</p>
+        </div>
+        <figure>
+          <div class="shots">
+            <div class="frame"><img src="/work/crossed-paths/images/spot-picker.webp?v=2" width="280" height="606" alt="Grid of eight campus spots with five selected" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption>Choosing spots. Device pickup is simulated.</figcaption>
+        </figure>
+      </div>
+      <p><strong>Real matches in round two.</strong> Our first prototype used scripted students, with Claude playing a classmate named Kelly. Saying hi to an AI felt easy but told us little about approaching a person, so round two matched testers with each other.</p>
+      <figure>
+        <div class="shots">
+          <div class="frame"><img src="/work/crossed-paths/images/chat-round-one.webp?v=2" width="280" height="606" alt="Round one chat with the scripted classmate Kelly" loading="lazy" decoding="async"></div>
+          <div class="frame"><img src="/work/crossed-paths/images/chat-round-two.webp?v=2" width="280" height="606" alt="Round two chat screen with a demo user named Casey" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption>Round one (Claude as “Kelly”) and round two (demo user)</figcaption>
+      </figure>
+    </section>
+
+    <section id="outcome">
+      <div class="split">
+        <div class="words">
+          <h2>Outcome</h2>
+          <p>On December 3, 29 people, including our professor, joined a classroom test. It produced 45 mutual matches, 252 messages and 10 selfies. In the follow-up survey, 17 of 18 enjoyed it, while 14 of 18 said their comfort with safety and privacy “depends.”</p>
+          <p>It was one room with eight spots, so we don’t know if matches would form across a real campus.</p>
+        </div>
+        <figure>
+          <div class="shots">
+            <div class="frame"><img src="/work/crossed-paths/images/host-dashboard.webp?v=2" width="280" height="606" alt="Host dashboard with session totals and the number of people at each spot" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption>December 3 totals, redrawn from records</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="what-id-change">
+      <div class="split">
+        <div class="words">
+          <h2>What I’d Change</h2>
+          <p>Meeting was harder than matching. I’d run a week-long test with first- and second-year students using their real routines.</p>
+          <p>I’d also add human review and appeals. Reports from three different people removed a profile automatically, which leaves room for people to pile on. Our photo feed also showed the names of people you hadn’t matched with. We changed that afterward and still need to test it. Faces in those photos remain visible, and the leaderboard still lists usernames.</p>
+        </div>
+        <figure>
+          <div class="shots">
+            <div class="frame"><img src="/work/crossed-paths/images/feed-names-hidden.webp?v=2" width="280" height="606" alt="Photo feed where one person in a selfie is labeled someone" loading="lazy" decoding="async"></div>
+          </div>
+          <figcaption>Unmatched people show as “someone” (demo data, placeholder photo)</figcaption>
+        </figure>
+      </div>
+    </section>
+    <p class="full">View live at <a href="https://crossedpaths.us" target="_blank" rel="noopener"><strong data-t="crossedpaths.us">crossedpaths.us</strong><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></a></p>
+  </article>
+</main>
+<div class="bottom">
+  <nav aria-label="Contact">
+    <div class="row"><a class="nl" href="#contact" aria-expanded="false" aria-controls="reach" data-t="Contact"><span>Contact</span></a>
+    <span class="reach" id="reach"><a href="https://www.linkedin.com/in/sandithhewage" target="_blank" rel="noopener" data-hint="linkedin.com/in/sandithhewage"><span>LinkedIn</span><span class="icw"><svg class="ic arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></span></a><a href="mailto:sandithxyz@gmail.com" data-copy="sandithxyz@gmail.com" data-hint="sandithxyz@gmail.com"><span>Email</span><span class="icw"><svg class="ic mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M2.3 4.8L8 8.8L13.7 4.8"/></svg><svg class="ic opened" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.8L8 2L14.5 6.8V12.2Q14.5 14.2 12.5 14.2H3.5Q1.5 14.2 1.5 12.2ZM1.5 6.8L8 10.8L14.5 6.8"/></svg><svg class="ic check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5L6.5 11.7L12.8 4.6"/></svg></span></a><span class="hint meta" aria-hidden="true"><span class="ht"></span></span><span class="sr" role="status" aria-live="polite"></span></span></div>
+  </nav>
+  <footer>© 2026</footer>
+</div>
+<script src="/contact.js?v=28"></script>
+<script src="/work/work.js?v=31"></script>
+<script src="/work/crossed-paths/frames.js?v=11"></script>
+<script src="/work/case.js?v=5"></script>
+</body>
+</html>

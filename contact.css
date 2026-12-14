@@ -1,0 +1,70 @@
+/* Contact link + LinkedIn / Email buttons, shared by every page */
+  /* the link itself never moves (a moving hit area flickers at its edge); only the word inside slides */
+  nav a.nl{display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--ink);text-decoration:none;
+    text-transform:uppercase;padding-block:.125rem;outline:none;transition:font-weight .1s var(--ease-out)}
+  nav a.nl::before{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:400}   /* reserves the bold width, so nothing beside it shifts */
+  nav a.nl>span{position:relative;transition:transform .14s var(--ease-out)}
+  /* 3 — detail: index number, revealed on hover */
+  nav a.nl>span::after{content:attr(data-i);position:absolute;left:calc(100% + var(--s4));top:calc(var(--fs-l) * .187 - .11rem);
+    font:400 .8125rem/1 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);
+    opacity:0;transform:translateX(calc(-1 * var(--s1)));transition:opacity .1s var(--ease-out),transform .1s var(--ease-out)}
+  nav a.nl:hover,nav a.nl:focus-visible{font-weight:400}
+  nav a.nl:hover>span,nav a.nl:focus-visible>span{transform:translateX(var(--s2))}
+  nav a.nl:hover>span::after,nav a.nl:focus-visible>span::after{opacity:1;transform:none}
+  nav a.nl:focus-visible>span{text-decoration:underline;text-decoration-thickness:.0625rem;text-underline-offset:.18em}
+  nav a.nl:active>span{transform:translate(var(--s2),.125rem);transition:none}
+
+  /* Contact: two buttons slide out beside the link. Meta type, an ink outline; filled ink on hover */
+  nav .row{display:flex;align-items:center;height:calc(var(--fs-l) * var(--lh-l) + .25rem)}   /* same height as the other links: the buttons may overhang it, the nav never shifts */
+  .reach{display:flex;align-items:center;gap:var(--s2);margin-left:3rem}
+  /* even padding on every side (10px); the outline is a squircle (continuous-curvature corners), drawn as an SVG path */
+  nav .reach a{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding:.775rem .75rem .725rem;   /* 12px on every side (36px tall); .4px optical nudge: caps sit high in the line box */
+    font:400 var(--fs-meta)/.75rem "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);text-transform:uppercase;text-decoration:none;outline:none;
+    color:var(--ink);white-space:nowrap;opacity:0;transform:translateX(calc(-1 * var(--s3)));
+    transition:opacity .18s ease,transform .22s var(--ease-out),color .1s var(--ease-out),font-weight .1s var(--ease-out)}
+  nav .reach a>span{position:relative;z-index:1}
+  nav .reach .ic{position:relative;z-index:1;width:.875rem;height:.875rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+  /* on hover: the arrow points up and out on a loop; the envelope just lifts, staying closed */
+  nav .reach a:hover .arrow,nav .reach a:focus-visible .arrow{animation:point .8s cubic-bezier(.45,0,.2,1) infinite}
+  @keyframes point{0%,100%{transform:translate(0,0)}40%{transform:translate(.1125rem,-.1125rem)}70%{transform:translate(-.01875rem,.01875rem)}}
+  /* pointing at it opens the envelope, which then hops while you stay */
+  nav .reach .icw{position:relative;z-index:1;width:.875rem;height:.875rem;margin-block:-.125rem;flex:none}
+  nav .reach .icw .ic{display:block}
+  nav .reach .icw .opened{position:absolute;inset:0;opacity:0;transform:translateY(.0625rem)}
+  nav .reach .icw .opened,nav .reach .mail{transition:opacity .1s var(--ease-out),transform .14s var(--ease-out)}
+  nav .reach a:not(.copied):hover .mail,nav .reach a:not(.copied):focus-visible .mail{opacity:0}
+  nav .reach a:not(.copied):hover .opened,nav .reach a:not(.copied):focus-visible .opened{opacity:1;transform:none;animation:hop .9s .1s infinite}
+  @keyframes hop{
+    0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}   /* leaves fast, slows at the top */
+    28%{transform:translateY(-.1875rem);animation-timing-function:cubic-bezier(.6,0,.8,.4)}  /* falls, picking up speed */
+    56%,100%{transform:translateY(0)}}                                                  /* lands, rests a beat */
+  /* Email copies the address: a check replaces the envelope, for two seconds */
+  nav .reach .icw .check{position:absolute;inset:0;opacity:0;transform:scale(.5);transition:opacity .1s var(--ease-out),transform .14s var(--ease-out)}
+  nav .reach a.copied .mail{opacity:0}
+  nav .reach a.copied .check{opacity:1;transform:none;transition-delay:.06s}
+  /* where a button goes, in the meta voice (like the nav's index numbers): shown while you point at it */
+  .reach .hint{margin-left:var(--s3);white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(calc(-1 * var(--s1)));
+    transition:opacity .1s var(--ease-out),transform .1s var(--ease-out)}
+  .reach .hint.show{opacity:1;transform:none}
+  .reach .ht{display:inline-block;transition:opacity .1s var(--ease-out),transform .1s var(--ease-out)}
+  .reach .ht.out{opacity:0;transform:translateY(.125rem);transition-duration:.07s}   /* text changes cross-fade: out, swap, in */
+  @media (hover:none){.reach .hint{display:none}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  nav .reach .sq{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  nav .reach .sq path{fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.95);stroke-width:1;transition:fill .1s var(--ease-out)}
+  nav .reach .sq{filter:drop-shadow(0 0 .0625rem rgba(17,17,16,.22)) drop-shadow(0 .25rem .5rem rgba(17,17,16,.09))}   /* matte glass, like the Work cards, with a crisper edge so it still reads as a button */
+  nav .reach a:hover .sq path,nav .reach a:focus-visible .sq path{fill:rgba(255,255,255,.55)}
+  nav.contact-open .reach a{opacity:1;transform:none}
+  nav.contact-open .reach a:nth-child(2){transition-delay:.07s,.07s,0s,0s}   /* LinkedIn first, then Email */
+  nav .reach a:hover,nav .reach a:focus-visible{color:var(--ink);font-weight:600;text-decoration:none;transform:none}
+  nav .reach a:active{transform:translateY(.0625rem);transition:none}
+  nav.contact-open a[aria-expanded="true"]{font-weight:400}
+  @media (max-width:759px){.reach{margin-left:1.25rem;gap:var(--s2)} nav .reach a{padding:1.025rem 1rem .975rem}}   /* 44px: a comfortable thumb target */
+  /* desktop: the buttons are as tall as the CONTACT line */
+  @media (min-width:760px){nav .reach a{height:calc(var(--fs-l) * var(--lh-l));padding-block:0;padding-inline:1rem;font-size:1rem}
+    .reach{margin-left:3rem;gap:var(--s2)}
+    nav .reach .ic,nav .reach .icw{width:1rem;height:1rem}}
+  /* phones: smaller, tighter buttons so both fit beside CONTACT */
+  @media (max-width:759px){.reach{margin-left:.75rem;gap:.375rem} nav .reach a{font-size:.875rem;padding-inline:.625rem} nav .reach .hint{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav .reach a:focus-visible{outline:.125rem solid var(--ink);outline-offset:var(--s1);border-radius:.5rem}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scabs Size Assistant widget</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="size-helper.css?v=2">
+<style>
+/* copied from the widget on scabs.online; only what's needed to fill a phone screen is added here */
+@font-face{font-family:"Inter";src:url(/fonts/inter.woff2?v=1) format("woff2");font-weight:100 900;font-display:swap}
+html,body{margin:0;overflow:hidden;background:#fff}
+.scroll{height:100vh;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll .sh{border:0;max-width:none;min-height:100%;padding-top:1.5rem}
+</style>
+</head>
+<body>
+<div class="scroll">
+<div class="sh" id="size-helper" data-worker-url="demo:" data-garment-name="Evan Café Racer" data-garment-handle="evan-cafe-racer" data-sold-out-sizes="">
+
+    <!-- Header -->
+    <div class="sh__head">
+      <p class="sh__name">Size Assistant</p>
+      <button class="sh__close" id="sh-close" aria-label="Close">×</button>
+    </div>
+
+    <!-- Step progress (visible on steps 1–3) -->
+    <div class="sh__progress" id="sh-progress" aria-hidden="true">
+      <span class="sh__pip is-active"></span>
+      <span class="sh__pip"></span>
+      <span class="sh__pip"></span>
+    </div>
+
+    <!-- Mode tabs -->
+    <div class="sh__modes" role="tablist" aria-label="Mode" data-active="standard">
+      <button class="sh__mode-btn" role="tab" data-mode="standard" aria-selected="true">Standard</button>
+      <button class="sh__mode-btn" role="tab" data-mode="advanced" aria-selected="false">Advanced</button>
+      <div class="sh__mode-indicator"></div>
+    </div>
+
+    <!-- Step 1 — Measurements -->
+    <div id="sh-step-1" class="sh__step">
+      <div class="sh__units" role="group" aria-label="Unit system" data-unit="imperial">
+        <button class="sh__unit-btn" data-unit="imperial" aria-pressed="true">Imperial</button>
+        <button class="sh__unit-btn" data-unit="metric" aria-pressed="false">Metric</button>
+      </div>
+
+      <div id="sh-imperial">
+        <div class="sh__field">
+          <label class="sh__label">Height</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-ft" min="4" max="7" inputmode="numeric">
+              <span>ft</span>
+            </div>
+            <div class="sh__input-box">
+              <input type="number" id="sh-in" min="0" max="11" inputmode="numeric">
+              <span>in</span>
+            </div>
+          </div>
+        </div>
+        <div class="sh__field">
+          <label class="sh__label">Weight</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-lbs" min="80" max="400" inputmode="numeric">
+              <span>lbs</span>
+            </div>
+          </div>
+        </div>
+        <p class="sh__error" id="sh-error-imperial" role="alert"></p>
+      </div>
+
+      <div id="sh-metric" hidden="">
+        <div class="sh__field">
+          <label class="sh__label">Height</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-cm" min="140" max="220" inputmode="numeric">
+              <span>cm</span>
+            </div>
+          </div>
+        </div>
+        <div class="sh__field">
+          <label class="sh__label">Weight</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-kg" min="40" max="180" inputmode="numeric">
+              <span>kg</span>
+            </div>
+          </div>
+        </div>
+        <p class="sh__error" id="sh-error-metric" role="alert"></p>
+      </div>
+
+      <div id="sh-chest-section" class="sh__optional-section" hidden="">
+        <p class="sh__section-label">Optional</p>
+        <div class="sh__field">
+          <label class="sh__label" for="sh-chest">Chest circumference</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-chest" min="28" max="60" step="0.5" inputmode="decimal">
+              <span id="sh-chest-unit">in</span>
+            </div>
+          </div>
+          <p class="sh__hint">Around the fullest part of the chest.</p>
+        </div>
+      </div>
+
+      <button class="sh__btn sh__btn--primary" id="sh-next-1">Continue</button>
+    </div>
+
+    <!-- Step 2 — Build -->
+    <div id="sh-step-2" class="sh__step" hidden="">
+      <label class="sh__label">Build</label>
+      <div class="sh__build-grid" role="group" aria-label="Build type">
+        <button class="sh__build-opt" data-build="slim" aria-pressed="false">
+          <span class="sh__build-name">Slim</span>
+          <span class="sh__build-desc">Narrow through the frame</span>
+        </button>
+        <button class="sh__build-opt" data-build="regular" aria-pressed="false">
+          <span class="sh__build-name">Balanced</span>
+          <span class="sh__build-desc">Even proportions</span>
+        </button>
+        <button class="sh__build-opt" data-build="athletic" aria-pressed="false">
+          <span class="sh__build-name">Athletic</span>
+          <span class="sh__build-desc">Broad chest, trim waist</span>
+        </button>
+        <button class="sh__build-opt" data-build="broad" aria-pressed="false">
+          <span class="sh__build-name">Full</span>
+          <span class="sh__build-desc">Full through the torso</span>
+        </button>
+      </div>
+      <div class="sh__btn-row">
+        <button class="sh__btn sh__btn--ghost" id="sh-back-build">Back</button>
+        <button class="sh__btn sh__btn--primary" id="sh-next-build">Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 3 — Fit Preference -->
+    <div id="sh-step-3" class="sh__step" hidden="">
+      <label class="sh__label">Preferred fit</label>
+      <div class="sh__fit-opts" role="group" aria-label="Fit preference">
+        <button class="sh__fit-opt" data-fit="tailored" aria-pressed="false">
+          <span class="sh__fit-opt-name">Tailored</span>
+          <span class="sh__fit-opt-desc">Close to the body</span>
+        </button>
+        <button class="sh__fit-opt" data-fit="as-designed" aria-pressed="false">
+          <span class="sh__fit-opt-name">As designed</span>
+          <span class="sh__fit-opt-desc">The intended silhouette</span>
+        </button>
+        <button class="sh__fit-opt" data-fit="relaxed" aria-pressed="false">
+          <span class="sh__fit-opt-name">Relaxed</span>
+          <span class="sh__fit-opt-desc">Generous</span>
+        </button>
+      </div>
+
+      <div id="sh-advanced-fit" class="sh__optional-section" hidden="">
+        <div class="sh__section-head">
+          <span class="sh__section-label">Add detail</span>
+          <span class="sh__section-opt">Optional</span>
+        </div>
+        <div class="sh__field">
+          <p class="sh__field-question">Where do jackets usually feel tight?</p>
+          <p class="sh__hint">Select all that apply.</p>
+          <div class="sh__tags" role="group" aria-label="Restriction areas">
+            <button class="sh__tag" data-restriction="shoulders" aria-pressed="false">Shoulders</button>
+            <button class="sh__tag" data-restriction="chest" aria-pressed="false">Chest</button>
+            <button class="sh__tag" data-restriction="arms" aria-pressed="false">Arms</button>
+          </div>
+        </div>
+        <div class="sh__field">
+          <label class="sh__label" for="sh-ref">Compare with something you own</label>
+          <div class="sh__inputs">
+            <div class="sh__input-box">
+              <input type="number" id="sh-ref" min="14" max="30" step="0.5" inputmode="decimal">
+              <span id="sh-ref-unit">in</span>
+            </div>
+          </div>
+          <p class="sh__hint">Chest laid flat, straight across from underarm to underarm.</p>
+        </div>
+      </div>
+
+      <div class="sh__btn-row">
+        <button class="sh__btn sh__btn--ghost" id="sh-back-3">Back</button>
+        <button class="sh__btn sh__btn--primary" id="sh-next-3">View recommendation</button>
+      </div>
+    </div>
+
+    <!-- Step 4 — Recommendation -->
+    <div id="sh-step-4" class="sh__step" hidden="">
+      <div class="sh__result-head">
+        <div class="sh__result-top">
+          <p class="sh__size-label">Recommended size</p>
+          <span class="sh__garment-name" id="sh-garment-name"></span>
+        </div>
+        <span class="sh__size-letter" id="sh-size-letter">M</span>
+        <div class="sh__result-bottom">
+          <span class="sh__size-word" id="sh-size-word">Medium</span>
+          <span class="sh__result-summary" id="sh-result-summary"></span>
+        </div>
+      </div>
+
+      <p class="sh__fit-warning" id="sh-fit-warning" hidden=""></p>
+
+      <div class="sh__between" id="sh-between" hidden="">
+        <p class="sh__between-title" id="sh-between-title">Between medium and large</p>
+        <p class="sh__between-text" id="sh-between-text"></p>
+      </div>
+
+      <div id="sh-standard-result">
+        <label class="sh__label">How it fits you</label>
+        <div class="sh__fit-list" id="sh-fit-list"></div>
+      </div>
+
+      <div id="sh-advanced-result" hidden="">
+        <div class="sh__confidence" id="sh-confidence">
+          <span>Confidence</span>
+          <span id="sh-confidence-level">High</span>
+        </div>
+        <p class="sh__ai-text" id="sh-ai-text"></p>
+        <button class="sh__details-trigger" id="sh-details-trigger" aria-expanded="false" aria-controls="sh-details-panel">
+          <span>Show details</span>
+          <svg class="sh__details-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="8" y1="3" x2="8" y2="13" class="sh__details-vline"></line>
+            <line x1="3" y1="8" x2="13" y2="8"></line>
+          </svg>
+        </button>
+        <div class="sh__details-panel" id="sh-details-panel" hidden="">
+          <div class="sh__details-panel-inner">
+            <p class="sh__table-label">The garment</p>
+            <table class="sh__table">
+              <thead>
+                <tr>
+                  <th>Measure</th><th>Garment</th><th>Body</th><th>Ease</th>
+                </tr>
+              </thead>
+              <tbody id="sh-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <button class="sh__btn sh__btn--primary" id="sh-purchase">Purchase medium</button>
+      <button class="sh__btn sh__btn--link" id="sh-refine">Refine this recommendation</button>
+
+      <p class="sh__disclaimer">
+        Recommendations are generated by Claude, an AI<br>model, and may contain errors. Please confirm<br>against the <a href="#size-chart-accordion">size chart</a> before purchasing.
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div id="sh-loading" class="sh__loading" hidden="" role="status" aria-live="polite">
+      <span class="sh__sr-only">Loading recommendation</span>
+      <div class="sh__loading-dots" aria-hidden="true">
+        <i class="sh__dot"></i>
+        <i class="sh__dot sh__dot--2"></i>
+      </div>
+      <p class="sh__loading-text">Considering your measurements</p>
+    </div>
+
+  </div>
+</div>
+<script>
+/* no live API here: "demo:" is answered with the store worker's own fallback sentence (worker.js buildFallback) */
+const real = fetch
+window.fetch = (url, opt) => {
+  if (url !== 'demo:') return real(url, opt)
+  const p = JSON.parse(opt.body)
+  return Promise.resolve(new Response(JSON.stringify({
+    confidence: p.tooLarge || p.tooTight ? 'Low' : p.betweenSizes ? 'Medium' : 'High',
+    reasoning: `Based on your measurements, the ${p.recommendedSizeName} gives you ${p.ease.chest.toFixed(1)} in of ease through the chest, in line with your ${p.fitPrefLabel.toLowerCase()} preference.`,
+  })))
+}
+</script>
+<script src="size-helper.js?v=2"></script>
+</body>
+</html>

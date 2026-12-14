@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossed Paths app flow</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css?v=26">
+<link rel="icon" href="app/logo.svg">
+<style>
+/* the portfolio's tokens: ink, one grey, Inter for large text, mono for small */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:transparent}
+body{font:300 1rem/1.6 "Inter Variable",Inter,system-ui,sans-serif;color:#111110;-webkit-font-smoothing:antialiased}
+#flow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center;padding:1.5rem 0}
+li{font-family:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
+h2{font-weight:300;font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;margin:-.15em 0 .75rem;min-height:2.3em;display:flex;align-items:flex-start;text-wrap:balance}
+#say{color:#111110;height:4.8em;text-wrap:pretty}
+#title,#say{transition:opacity .28s ease,transform .28s cubic-bezier(.16,1,.3,1)}
+#title.out,#say.out{opacity:0;transform:translateY(-.5rem);transition:opacity .18s ease,transform .18s ease}
+#title.in,#say.in{opacity:0;transform:translateY(.625rem);transition:none}
+ol{list-style:none;margin:1.25rem 0 0}
+li{display:flex;align-items:center;gap:.875rem;padding:.4rem 0;color:#4D4B47;font-size:1rem;transition:color .3s}
+li i{display:block;width:1.375rem;height:1px;background:rgba(17,17,16,.25);transition:width .35s,background .35s}
+li:last-child{padding-bottom:0}
+li.done i{background:#111110}
+li.on{color:#111110}
+li.on i{width:2.625rem;height:2px;background:#6E6A66}
+/* the phone: the same squircle glass as the screens further down (drawn by frames.js) */
+.frame{position:relative;padding:.625rem;border-radius:2.5rem}
+.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#phone{position:relative;width:280px;height:606px;overflow:hidden;background:#F3EEE6}
+#screen{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+#app{pointer-events:none;display:block;width:390px;height:844px;border:0;transition:opacity .35s}
+@media(max-width:600px){
+  #flow{grid-template-columns:1fr;justify-items:center;gap:1rem;padding:1rem 0 1.5rem;text-align:center}
+  #stage{order:-1}
+  .text{width:100%;padding:0}
+  h2{font-size:1.375rem;justify-content:center;align-items:center;margin:.5rem 0}
+  ol{display:none}
+}
+.tight #stage{margin-bottom:2.75rem}   /* space under the screen for the pause button */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="flow">
+  <div class="text">
+    <h2 id="title">Meet the people you keep seeing</h2>
+    <p id="say">Watch one student go from sign-up to a selfie plan.</p>
+    <ol id="steps"></ol>
+  </div>
+  <div id="stage">
+    <div class="frame" data-anchor>
+      <div id="phone" data-screen>
+        <div id="screen">
+          <iframe id="app" title="Crossed Paths prototype walkthrough" tabindex="-1" inert></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id)
+const app = $('app'), phone = $('phone'), stage = $('stage')
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const STEPS = [
+  ['Sign up', 'Start with your school', 'A nickname, a major and a UCSD email address. Your first name stays hidden until a match.'],
+  ['Choose spots', 'Pick where you’ve been', 'You choose which places count. Nothing shows where you are now.'],
+  ['Crossings', 'See who you’ve crossed', 'Shared spots and interests give you something to go on.'],
+  ['Mutual match', 'It takes two yeses', 'Your interest stays private unless they feel the same.'],
+  ['Chat', 'Break the ice', 'Suggested openers come from what you both like.'],
+  ['Meet up', 'Pick a spot, right now', 'A 15-minute plan turns a chat into a meeting and a selfie.'],
+  ['Feed', 'Only mutuals are named', 'People you haven’t matched with appear as “someone”.'],
+]
+$('steps').innerHTML = STEPS.map((s) => `<li><i></i>${s[0]}</li>`).join('')
+const items = [...$('steps').children]
+function chapter(n) {
+  items.forEach((li, i) => { li.className = i === n ? 'on' : i < n ? 'done' : '' })
+  swap($('title'), STEPS[n][1])
+  swap($('say'), STEPS[n][2], 60)
+}
+// old words lift away, new ones rise into place
+function swap(el, text, delay = 0) {
+  clearTimeout(el.swap)
+  if (el.textContent === text) return el.classList.remove('out', 'in')
+  if (calm) return void (el.textContent = text)
+  el.swap = setTimeout(() => {
+    el.classList.add('out')
+    el.swap = setTimeout(() => {
+      el.textContent = text
+      el.classList.replace('out', 'in')       // jump below without animating...
+      void el.offsetWidth
+      el.classList.remove('in')               // ...then ease up to rest
+    }, 200)
+  }, delay)
+}
+
+// the screen is the same size as the ones further down (280 wide), smaller when that's what
+// it takes to see the whole phone (and, on a phone, the step title) on the first screen
+function fit() {
+  let tall = innerHeight, top = 0
+  try { if (window.frameElement) { tall = parent.innerHeight; top = frameElement.getBoundingClientRect().top + parent.scrollY } } catch (e) {}
+  const narrow = innerWidth <= 600
+  const room = tall - top - (narrow ? 16 + 20 + 84 : 24 + 20 + 48)
+  const w = Math.min(narrow ? 230 : 280, innerWidth - 52, Math.max(narrow ? 190 : 230, room * 390 / 844))
+  const h = w * 844 / 390
+  phone.style.width = w + 'px'
+  phone.style.height = h + 'px'
+  $('screen').style.transform = `scale(${w / 390})`
+  // the page around us makes room for exactly this much
+  if (window.frameElement) frameElement.style.height = $('flow').offsetHeight + 'px'
+}
+// a taller or shorter window resizes the phone; a phone browser's toolbar sliding away doesn't
+try {
+  let pw = parent.innerWidth, ph = parent.innerHeight
+  if (window.frameElement) parent.addEventListener('resize', () => {
+    if (parent.innerWidth === pw && Math.abs(parent.innerHeight - ph) < 120) return
+    pw = parent.innerWidth; ph = parent.innerHeight; fit()
+  })
+} catch (e) {}
+
+/* ---------- the guided run ---------- */
+let run = 0, paused = calm, visible = false, started = false
+const STOP = Symbol('stop')
+
+async function sleep(ms, id) {
+  for (let left = ms; left > 0;) {
+    await new Promise((r) => setTimeout(r, 100))
+    if (id !== run) throw STOP
+    if (!paused && visible && !document.hidden) left -= 150   // 1.5x: every wait in the tour is a third shorter
+  }
+}
+const doc = () => app.contentDocument
+const find = (sel, text) => [...doc().querySelectorAll(sel)].find((el) => !el.disabled && el.getClientRects().length && (!text || `${el.textContent} ${el.getAttribute('aria-label') || ''}`.toLowerCase().includes(text.toLowerCase())))
+async function until(sel, text, id, ms = 20000) {
+  for (let t = 0; t < ms; t += 150) {
+    const el = doc() && find(sel, text)
+    if (el) return el
+    await sleep(150, id)
+  }
+  throw new Error(`no ${sel} ${text || ''}`)
+}
+function scroller(el) {
+  for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(app.contentWindow.getComputedStyle(p).overflowY)) return p
+}
+// each choice gives a little under the press, so you can see what was picked
+const rand = (a, b) => a + Math.random() * (b - a)
+const press = (el) => calm || el.animate([{ scale: 1 }, { scale: .955, offset: .4 }, { scale: 1 }], { duration: 280, easing: 'ease-out' })
+async function tap(sel, text, id, rest = 650) {
+  const el = await until(sel, text, id)
+  await sleep(rand(160, 300), id)
+  const box = scroller(el)
+  if (box) {
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect()
+    if (r.top < b.top + 8 || r.bottom > b.bottom - 90) {
+      box.scrollTo({ top: box.scrollTop + r.top - b.top - (b.height - r.height) / 2, behavior: calm ? 'auto' : 'smooth' })
+      await sleep(550, id)
+    }
+  }
+  await sleep(rand(220, 420), id)
+  press(el)
+  await sleep(150, id)
+  el.click()
+  await sleep(rest * rand(.8, 1.2), id)
+}
+
+async function tour(id) {
+  chapter(0)
+  await sleep(1400, id)
+  await tap('button', 'Get started', id)
+  await sleep(900, id)
+  await tap('button', 'Continue', id)
+  await tap('button.opt', 'friend', id)
+  await tap('button', 'Continue', id)
+  for (const x of ['pilates', 'hiking', 'thai tea', 'movies']) await tap('button.chip', x, id, 150)
+  await tap('button', 'Continue', id)
+  chapter(1)
+  for (const x of ['Geisel', 'Price Center', 'Library Walk']) await tap('button.station', x, id, 250)
+  await sleep(900, id)
+  await tap('button', 'Continue', id)
+  await tap('button[role=checkbox]', '', id)
+  await tap('button', 'Join Crossed Paths', id, 0)
+  chapter(2)
+  await until('button', 'Open to meeting', id)
+  await sleep(2800, id)
+  chapter(3)
+  await tap('button', 'Open to meeting', id, 200)
+  await until('button', 'Start a conversation', id)
+  await sleep(2600, id)
+  await tap('button', 'Start a conversation', id)
+  chapter(4)
+  await until('.bubble.them', '', id)
+  await sleep(1400, id)
+  await tap('.ice button', '', id, 400)
+  await sleep(3800, id)
+  chapter(5)
+  await tap('button', 'Plan a selfie', id)
+  await tap('button.station', 'Geisel', id)
+  await tap('button', 'free for 15', id, 400)
+  await sleep(4200, id)
+  chapter(6)
+  await tap('button[aria-label=Back]', '', id)
+  await tap('nav button', 'Feed', id)
+  await sleep(1800, id)
+  const feed = doc().querySelector('.scroll')
+  if (feed) feed.scrollTo({ top: 420, behavior: calm ? 'auto' : 'smooth' })
+  await sleep(5500, id)
+}
+
+function load() {
+  return new Promise((done) => {
+    app.onload = () => {
+      done()
+    }
+    app.src = 'app/index.html?v=2&run=' + run
+  })
+}
+async function start() {
+  const id = ++run
+  started = true
+  chapter(0)
+  app.style.opacity = 0
+  await load()
+  if (id !== run) return
+  app.style.opacity = 1
+  try {
+    await tour(id)
+    if (id === run) start() // loop
+  } catch (e) {
+    if (e === STOP) return
+    console.warn(e)
+    setTimeout(() => { if (id === run) start() }, 2000)
+  }
+}
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !started) start() }, { threshold: .25 }).observe(stage)
+addEventListener('resize', fit)
+if (document.fonts) document.fonts.ready.then(fit)
+chapter(0)
+$('title').textContent = 'Meet the people you keep seeing'
+fit()
+// the page around us can hold the walkthrough: the script waits, and looping CSS stops with it
+function freeze(on) {
+  const docs = [document]
+  document.querySelectorAll('iframe').forEach((f) => { if (f.contentDocument) docs.push(f.contentDocument) })
+  docs.forEach((d) => {
+    let s = d.getElementById('held')
+    if (!s) { s = d.createElement('style'); s.id = 'held'; (d.head || d.documentElement).append(s) }
+    s.textContent = on ? '*,*::before,*::after{animation-play-state:paused!important}' : ''
+  })
+}
+window.setPaused = (on) => {
+  paused = on; freeze(on)
+}
+</script>
+<script src="/work/crossed-paths/frames.js?v=11"></script>
+</body>
+</html>

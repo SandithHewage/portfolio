@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4E3E0">
+<title>Y STEM Chess Tutor: UX Case Study · Sandith Hewage</title>
+<meta name="description" content="UX case study: a chess tutor for Y STEM and Chess that asks students to think before it says more. Built with Stockfish and the Claude API.">
+<link rel="canonical" href="https://sandith.com/work/ystem/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sandith Hewage">
+<meta property="og:url" content="https://sandith.com/work/ystem/">
+<meta property="og:title" content="Y STEM Chess Tutor: UX Case Study · Sandith Hewage">
+<meta property="og:description" content="UX case study: a chess tutor for Y STEM and Chess that asks students to think before it says more. Built with Stockfish and the Claude API.">
+<meta property="og:image" content="https://sandith.com/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sandith Hewage, UX designer">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/analytics.js?v=2" async></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/mono.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=26">
+<link rel="stylesheet" href="/contact.css?v=29">
+<link rel="stylesheet" href="/page.css?v=33">
+<link rel="stylesheet" href="/work/crossed-paths/case.css?v=67">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Y STEM Chess Tutor: UX case study","description":"UX case study: a chess tutor for Y STEM and Chess that asks students to think before it says more. Built with Stockfish and the Claude API.","url":"https://sandith.com/work/ystem/","mainEntityOfPage":"https://sandith.com/work/ystem/","image":[{"@type":"ImageObject","contentUrl":"https://sandith.com/work/ystem/board-answer.svg","caption":"Chessboard with an arrow from the white knight to the square that wins the rook"},{"@type":"ImageObject","contentUrl":"https://sandith.com/work/ystem/board-question.svg","caption":"The same position with a green glow under the white knight and no arrow"}],"author":{"@type":"Person","@id":"https://sandith.com/#person","name":"Sandith Hewage","url":"https://sandith.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sandith.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://sandith.com/work/"},{"@type":"ListItem","position":3,"name":"Y STEM Chess Tutor","item":"https://sandith.com/work/ystem/"}]}]}</script>
+</head>
+<body class="case">
+<a class="skip" href="#content">Skip to content</a>
+<header><a class="name" href="/"><span class="who" data-t="Sandith Hewage">Sandith Hewage</span><sup>return to home</sup></a><a class="section" href="/work/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.6 1.6L1.6 4.6L4.6 7.6M1.6 4.6H7.6a2.9 2.9 0 0 1 0 5.8H5.6"/></svg><span data-t="Work">Work</span></a></header>
+<main id="content" tabindex="-1">
+  <article>
+    <div class="masthead"><h1>Y STEM Chess Tutor</h1><span class="chip">Shipped</span></div>
+    <p class="tagline">Teaching chess without handing you the move</p>
+    <div class="walkthrough card"><canvas id="glass" data-local aria-hidden="true"></canvas><iframe class="preview board" src="/work/ystem/preview/index.html?v=17" title="The chess tutor’s hints, a recreation with a demo position" tabindex="-1"></iframe><button type="button" class="hold corner" aria-label="Pause walkthrough"><svg class="ico" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M4 2.5v7M8 2.5v7"/><path class="i-play" d="M3.5 2.2v7.6L10 6z"/></svg></button></div>
+    <nav class="tabs long" aria-label="Case study sections">
+      <a href="#about" data-t="About Y STEM">About Y STEM</a>
+      <a href="#the-problem" data-t="The Problem">The Problem</a>
+      <a href="#when-it-speaks" data-t="When It Speaks">When It Speaks</a>
+      <a href="#how-it-works" data-t="How It Works">How It Works</a>
+      <a href="#what-id-do-differently" data-t="What I’d Do Differently">What I’d Do Differently</a>
+    </nav>
+
+    <section id="about">
+      <h2>About Y STEM</h2>
+      <p>Y STEM and Chess is a nonprofit in Boise, Idaho, that teaches math, computer science and chess to at-risk and underserved kids. The goal is to help fight poverty by opening a path to STEM careers.</p>
+      <p>I’m the only UX designer in a 50-person company, and I mentor a design intern. Everything I design there has to be accessible to everyone, and our components meet WCAG 2.2 AA.</p>
+    </section>
+
+    <section id="the-problem">
+      <h2>The Problem</h2>
+      <p>If a chess tutor just shows you the best move, you play it and don’t learn much. Mostly you find out the computer is better than you.</p>
+      <p>Give a student the answer and they haven’t learned it. Give them a long explanation and they can’t use it. I wanted a tutor that helps and still leaves the move to them.</p>
+      <div class="boards">
+        <figure>
+          <div class="glaze"><img src="/work/ystem/board-answer.svg?v=2" alt="Chessboard with an arrow from the white knight to the square that wins the rook" width="360" height="360" data-square loading="lazy"></div>
+          <p class="says"><b>Shows the answer</b>Best move: Nc7+</p>
+        </figure>
+        <figure>
+          <div class="glaze"><img src="/work/ystem/board-question.svg?v=5" alt="The same position with a green glow under the white knight and no arrow" width="360" height="360" data-square loading="lazy"></div>
+          <p class="says"><b>Asks a question</b>Look at your knight. Could it attack two things at once?</p>
+        </figure>
+      </div>
+      <p class="boards-note">The same position, two ways to help. A recreation with a demo position.</p>
+    </section>
+
+    <section id="when-it-speaks">
+      <h2>When It Speaks</h2>
+      <p>If a student sits idle for a long time, the tutor asks if they need help. When they ask, it doesn’t hand them a move. It asks them to think about something. If they still don’t get it after a while, the next hint is more direct.</p>
+      <figure class="flow steps">
+        <div class="glaze">
+        <ol data-screen>
+          <li><b>A long pause</b><span>Asks if they need help</span></li>
+          <li><b>They ask</b><span>Gives them something to think about</span></li>
+          <li><b>Still stuck</b><span>A more direct hint</span></li>
+        </ol>
+        </div>
+        <figcaption>The longer a student is stuck, the more the tutor says</figcaption>
+      </figure>
+    </section>
+
+    <section id="how-it-works">
+      <h2>How It Works</h2>
+      <p>I built the tutor on Stockfish and the Claude API. It gives feedback move by move while you play. Stockfish judges the position, and Claude puts that into words a student can use.</p>
+      <p>I split it that way because a language model can make up chess advice and sound completely sure of it, and a student would believe it.</p>
+      <figure class="flow line">
+        <div class="glaze">
+        <ol data-screen>
+          <li><b>The student</b><span>Makes a move</span></li>
+          <li><b>Stockfish</b><span>Judges the position</span></li>
+          <li><b>Claude</b><span>Puts it into words</span></li>
+          <li><b>The student</b><span>Gets feedback or a hint</span></li>
+        </ol>
+        </div>
+        <figcaption>From a move to feedback</figcaption>
+      </figure>
+    </section>
+
+    <section id="what-id-do-differently">
+      <h2>What I’d Do Differently</h2>
+      <p>Lots of students using it doesn’t mean they’re learning. When a student needs a hint for something like a fork, I’d watch for that idea a few games later. If they find it on their own, the hint taught them something. If they need help again, it only got them through that turn.</p>
+      <p>I’d also give students control of the check-in. A long pause can mean they’re stuck, or that they’re thinking hard, and a message they didn’t ask for can break their concentration. I’d let them choose how long it waits, or turn it off and ask when they want help.</p>
+    </section>
+  </article>
+</main>
+<div class="bottom">
+  <nav aria-label="Contact">
+    <div class="row"><a class="nl" href="#contact" aria-expanded="false" aria-controls="reach" data-t="Contact"><span>Contact</span></a>
+    <span class="reach" id="reach"><a href="https://www.linkedin.com/in/sandithhewage" target="_blank" rel="noopener" data-hint="linkedin.com/in/sandithhewage"><span>LinkedIn</span><span class="icw"><svg class="ic arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.1 9.9L9.9 2.1M4.2 2.1H9.9V7.8"/></svg></span></a><a href="mailto:sandithxyz@gmail.com" data-copy="sandithxyz@gmail.com" data-hint="sandithxyz@gmail.com"><span>Email</span><span class="icw"><svg class="ic mail" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.5"/><path d="M2.3 4.8L8 8.8L13.7 4.8"/></svg><svg class="ic opened" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 6.8L8 2L14.5 6.8V12.2Q14.5 14.2 12.5 14.2H3.5Q1.5 14.2 1.5 12.2ZM1.5 6.8L8 10.8L14.5 6.8"/></svg><svg class="ic check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.5L6.5 11.7L12.8 4.6"/></svg></span></a><span class="hint meta" aria-hidden="true"><span class="ht"></span></span><span class="sr" role="status" aria-live="polite"></span></span></div>
+  </nav>
+  <footer>© 2026</footer>
+</div>
+<script src="/contact.js?v=28"></script>
+<script src="/work/work.js?v=31"></script>
+<script src="/work/crossed-paths/frames.js?v=11"></script>
+<script src="/work/case.js?v=5"></script>
+</body>
+</html>

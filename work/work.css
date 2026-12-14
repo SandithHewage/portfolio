@@ -1,0 +1,86 @@
+/* Work: three glass cards. The glass itself is drawn by work.js; these are the layout, titles and a no-WebGL fallback */
+body.work{background:transparent}
+html:has(body.work){overscroll-behavior:none}   /* no rubber-band bounce: the cards stay put */
+#glass{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.work main{display:flex;align-items:center;justify-content:center;padding-block:2rem}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4.5vw,5rem);width:min(100%,max(40rem,calc((100vh - 17rem) * 4.2)))}
+.card{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3);padding:clamp(1.25rem,2vw,1.75rem);border-radius:2.5rem}
+.card h2{font-size:clamp(1.125rem,1.5vw,1.625rem);line-height:1.15;letter-spacing:-.02em;text-transform:uppercase;font-weight:300;transition:font-weight .1s var(--ease-out)}
+@media (hover:hover){.card:hover h2{font-weight:400}}
+.no-gl .card{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(1rem) saturate(1.6);backdrop-filter:blur(1rem) saturate(1.6);box-shadow:inset 0 0 0 .0625rem rgba(255,255,255,.8),0 1rem 2.5rem rgba(17,17,16,.08)}
+@media (max-width:759px){.cards{grid-template-columns:1fr;width:100%}.card{aspect-ratio:16/11;border-radius:2rem}}
+/* one line about the project, in the accent font, at the bottom on hover or keyboard focus */
+.card p{font:400 var(--fs-meta)/1.5 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);white-space:nowrap;
+  opacity:0;transition:opacity .15s ease}   /* a plain fade: quick to leave, soft to arrive, fine to repeat */
+.card:hover p,.card:focus-visible p,.card:focus-within p{opacity:1;transition-duration:.45s}
+/* a card with a case study: the title's link covers the whole card */
+.card{position:relative}
+.cardlink::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.cardlink{outline:none;border-radius:inherit}
+.card:has(.cardlink:focus-visible),.card:focus-visible{outline:.0625rem solid var(--ink);outline-offset:var(--s1)}
+@media (hover:none){.card p{opacity:1}}
+/* always one line: the description shrinks with its card if the card gets narrow */
+.card{container-type:inline-size;min-width:0}
+.card p{font-size:min(var(--fs-meta),3.45cqw)}
+/* narrower windows: stack the cards, so titles and descriptions stay readable on one line */
+@media (max-width:1099px){.cards{grid-template-columns:1fr;width:min(100%,34rem)}.card{aspect-ratio:16/11}}
+
+.card:has(.peek){overflow:clip}   /* the tilted screens never widen the page */
+/* a case study's screens between the title and the description: flat and grey at rest, colour and a slight turn on hover */
+.peek{position:absolute;inset:22% 0 17%;perspective:36rem;pointer-events:none;--x:0;--y:0}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
+.stack img{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:736/1592;object-fit:cover;border-radius:13% / 6%;corner-shape:squircle;
+  padding:.1875rem;background:rgba(255,255,255,.75);box-shadow:0 0 0 .0625rem rgba(17,17,16,.09);   /* a thin glass rim, no drop shadow */
+  filter:grayscale(1) contrast(.92);opacity:.8;transition:filter .35s,opacity .35s,transform .6s var(--ease-out)}
+.stack .l{transform:translateX(-118%) scale(.93)}
+.stack .r{transform:translateX(18%) scale(.93)}
+.stack .m{transform:translateX(-50%) translateZ(.0625rem)}
+.card:hover .stack,.card:focus-within .stack,.card.on .stack{transform:rotateX(calc(3deg - var(--y) * 6deg)) rotateY(calc(-5deg + var(--x) * 10deg))}
+.card:hover .stack img,.card:focus-within .stack img,.card.on .stack img{filter:none;opacity:1}
+.card:hover .stack .l,.card:focus-within .stack .l,.card.on .stack .l{transform:translateX(-134%) rotateY(20deg) scale(.95)}
+.card:hover .stack .r,.card:focus-within .stack .r,.card.on .stack .r{transform:translateX(34%) rotateY(-20deg) scale(.95)}
+.card:hover .stack .m,.card:focus-within .stack .m,.card.on .stack .m{transform:translateX(-50%) translateZ(1.25rem)}
+/* the chess tutor: a knight in the same frosted glass as the cards, rendered at 24 angles. Hovering turns it to face you, with a little green in the glass; leaving turns it back */
+.knight{position:absolute;left:50%;top:-4%;height:106%;aspect-ratio:360/470;transform:translateX(-50%)}
+/* a still of the first pose, so the card is never empty while the other poses load (touch screens rest turned) */
+.knight{background:url(/work/ystem/knight.webp?v=1) 0 0/100% 100% no-repeat}
+@media (hover:none) and (prefers-reduced-motion:no-preference){.knight{background-image:url(/work/ystem/knight-on.webp?v=1)}}
+.knight.ready{background:none}
+/* the size assistant: the jacket, measured like a spec drawing. Quiet at rest; on hover each measure opens from its
+   middle, its two end bars riding outwards, one after another on a loop. Leaving pauses it under a soft fade */
+.spec{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spec image{filter:contrast(.92);opacity:.82;transition:opacity .7s ease,filter .7s ease}
+.spec .measures{opacity:0;transition:opacity .5s ease}
+.spec .measures g{fill:var(--meta)}
+.spec .measures g.on-cloth{fill:var(--bone)}
+.spec rect{transform-box:fill-box;transform-origin:center}
+@keyframes line0{0%,2%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}6%{opacity:1}28%,80%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+@keyframes ends-a0{0%,2%{transform:translateX(var(--h)) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}6%{opacity:1}28%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes ends-b0{0%,2%{transform:translateX(calc(-1 * var(--h))) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}6%{opacity:1}28%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+.spec .m0 .line{animation:line0 5.6s linear infinite paused}
+.spec .m0 .a{animation:ends-a0 5.6s linear infinite paused}
+.spec .m0 .b{animation:ends-b0 5.6s linear infinite paused}
+@keyframes line1{0%,8%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}12%{opacity:1}34%,80%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+@keyframes ends-a1{0%,8%{transform:translateX(var(--h)) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}12%{opacity:1}34%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes ends-b1{0%,8%{transform:translateX(calc(-1 * var(--h))) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}12%{opacity:1}34%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+.spec .m1 .line{animation:line1 5.6s linear infinite paused}
+.spec .m1 .a{animation:ends-a1 5.6s linear infinite paused}
+.spec .m1 .b{animation:ends-b1 5.6s linear infinite paused}
+@keyframes line2{0%,14%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}18%{opacity:1}40%,80%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+@keyframes ends-a2{0%,14%{transform:translateX(var(--h)) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}18%{opacity:1}40%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes ends-b2{0%,14%{transform:translateX(calc(-1 * var(--h))) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}18%{opacity:1}40%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+.spec .m2 .line{animation:line2 5.6s linear infinite paused}
+.spec .m2 .a{animation:ends-a2 5.6s linear infinite paused}
+.spec .m2 .b{animation:ends-b2 5.6s linear infinite paused}
+@keyframes line3{0%,20%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}24%{opacity:1}46%,80%{transform:scaleX(1);opacity:1}94%,100%{transform:scaleX(1);opacity:0}}
+@keyframes ends-a3{0%,20%{transform:translateX(var(--h)) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}24%{opacity:1}46%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+@keyframes ends-b3{0%,20%{transform:translateX(calc(-1 * var(--h))) scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.55,0,.15,1)}24%{opacity:1}46%,80%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+.spec .m3 .line{animation:line3 5.6s linear infinite paused}
+.spec .m3 .a{animation:ends-a3 5.6s linear infinite paused}
+.spec .m3 .b{animation:ends-b3 5.6s linear infinite paused}
+.card:hover .spec image,.card:focus-within .spec image,.card.on .spec image{filter:none;opacity:1}
+.card:hover .spec .measures,.card:focus-within .spec .measures,.card.on .spec .measures{opacity:1}
+.card:hover .spec rect,.card:focus-within .spec rect,.card.on .spec rect{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){.spec .measures rect{animation:none!important}}
+/* touch screens: the screens are always .on, and the phone's tilt drives --x and --y */
+@media (hover:none){.card.on .stack{transform:rotateX(calc(3deg - var(--y) * 10deg)) rotateY(calc(-5deg + var(--x) * 18deg));transition-duration:.15s}}

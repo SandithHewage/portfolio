@@ -1,0 +1,168 @@
+/* Case study page. Structure from the earlier case studies (title, section tabs, headed sections); look from page.css */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.case main{width:min(100%,42rem + 28px);margin-inline:auto;padding-block:clamp(1.25rem,14vh - 5.5rem,4rem) 4rem}   /* the headline gets more air the taller the window is */
+.case main:focus,.case section:focus{outline:none}
+.skip{position:absolute;left:var(--edge);top:var(--s2);padding:var(--s2) var(--s3);background:var(--bone);font:400 var(--fs-meta)/1.4 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);transform:translateY(-200%)}
+.skip:focus{transform:none;z-index:3}
+.case header .section{margin-left:auto;display:inline-flex;align-items:flex-start;gap:var(--s2);font-size:var(--fs-l);line-height:var(--lh-l);letter-spacing:-.02em;text-transform:uppercase;font-weight:200;white-space:nowrap;transition:font-weight .1s var(--ease-out)}
+/* back arrow, raised at the word's top left like the exponents elsewhere */
+.section svg{width:.9375rem;height:.9375rem;margin-top:calc(var(--fs-l) * .187 - .11rem);fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(var(--s1));transition:opacity .1s var(--ease-out),transform .1s var(--ease-out)}
+/* same hover as the home nav: the weight steps up, with its width reserved so nothing shifts */
+.section span{display:inline-flex;flex-direction:column;align-items:flex-end}
+.section span::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:400}
+.case header .section:hover,.case header .section:focus-visible{font-weight:400}
+.section:hover svg,.section:focus-visible svg{opacity:1;transform:none;animation:back .8s cubic-bezier(.45,0,.2,1) infinite}   /* only while you point at it */
+/* the LinkedIn arrow's loop, turned around: it pulls back the way you came, then settles */
+@keyframes back{0%,100%{transform:translateX(0)}40%{transform:translateX(-.1875rem)}70%{transform:translateX(.03125rem)}}
+/* the project name and what kind of thing it is, on one line; the tagline under it */
+.masthead{--title:clamp(1.375rem,10vw - .65rem,2.0625rem);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2);margin-bottom:.875rem}
+.case article h1{margin:0;text-wrap:balance;min-width:0;font-size:var(--title);line-height:1.15;letter-spacing:-.02em;text-transform:uppercase;font-weight:500}
+.chip{margin-top:calc(var(--title) * .212);position:relative;flex:none;display:inline-flex;align-items:center;height:2rem;padding-inline:1rem;border-radius:1rem;background:rgba(255,255,255,.28);font:400 .75rem/1 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--meta);cursor:default}
+.chip.drawn{background:none}
+.chip>span{position:relative}
+.chip>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.case article .tagline{margin:0;font-size:1.5rem;line-height:1.3;letter-spacing:-.02em;text-transform:none;font-weight:300;text-wrap:balance}
+/* one line wherever the column has room; phones keep two, rather than shrink it to small print */
+/* phones: your name, Work and the project title are one size, on one line each; the tagline sits below them */
+@media (max-width:759px){
+  .case header{flex-wrap:nowrap}
+  .masthead{--title:clamp(1.25rem,7.9vw - .3rem,1.75rem)}   /* .212em above: from the top of the h1's line to the top of its capitals */
+  .case header .name,.case header .section{font-size:clamp(1.25rem,7.9vw - .3rem,1.75rem)}
+  .case article .tagline{font-size:1.25rem}
+}
+.masthead+.tabs{margin-top:1.5rem}   /* a page with no walkthrough between them */
+.tabs{justify-self:stretch;font-size:1rem;line-height:normal;letter-spacing:normal;text-transform:none;position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem;margin-block:0 1.5rem;padding-block:var(--s3);background:var(--bone)}   /* wraps instead of scrolling: no scrollbar, no rule */
+/* what scrolls under the bar fades out instead of being sliced */
+.tabs::after{content:"";position:absolute;inset:100% 0 auto;height:1.25rem;background:linear-gradient(var(--bone),rgba(228,227,224,0));pointer-events:none}
+.tabs a{font:400 .8125rem/1.4 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);white-space:nowrap;padding-block:var(--s2)}
+.tabs a{display:inline-flex;flex-direction:column;align-items:center;transition:font-weight .1s var(--ease-out)}
+.tabs a::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:700}   /* reserves the bold width, so the row never shifts */
+.tabs a:hover,.tabs a:focus-visible{color:var(--ink);font-weight:700}
+.tabs a[aria-current="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:.0625rem;text-underline-offset:.4em}
+.case section{scroll-margin-top:4.5rem;margin-top:6rem}
+.case section:first-of-type{margin-top:0}
+.case h2{text-wrap:balance;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;font-weight:300;margin-bottom:1.25rem}
+.case p{font-size:1.1875rem;line-height:1.65;font-weight:300;margin-bottom:1.125rem;text-wrap:pretty}
+.case strong{font-weight:500}
+.case figure{margin-block:2.25rem;display:flex;flex-direction:column;align-items:center;gap:var(--s3)}
+.shots{display:flex;justify-content:center;align-items:flex-start;gap:1.5rem;width:100%}
+/* the Work cards' glass, around each screen. frames.js draws the squircle; the rounded box is the no-JS fallback */
+.frame{position:relative;max-width:100%;padding:.625rem;border-radius:2.5rem;background:rgba(255,255,255,.3)}
+.frame.drawn{background:none;border-radius:0}
+.frame>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.case img{position:relative;display:block;max-width:100%;height:auto;border-radius:2rem}
+.frame.drawn img{border-radius:0}
+.case figcaption{font:400 .8125rem/1.55 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:var(--ls-meta);color:var(--meta);text-align:center;max-width:34rem;text-wrap:balance}
+/* phones: two tidy rows of three, each a full thumb target */
+@media (max-width:599px){
+  .tabs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:.5rem;padding-block:var(--s1)}
+  .tabs a{align-items:flex-start;padding-block:.875rem;font-size:.75rem}
+  .case p{font-size:1.0625rem}
+  .case section{margin-top:4.5rem}
+  .case section:first-of-type{margin-top:0}
+}
+@media (max-width:359px){.tabs{grid-template-columns:repeat(2,auto)}}
+@media (max-width:599px){.tabs.long{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.tabs.long a{white-space:normal}}   /* longer headings: two columns, wrapping on narrow phones */
+@media (max-width:599px){.shots{flex-direction:column;align-items:center}}
+/* text beside its screen, the way the walkthrough sits */
+.split{margin-bottom:2.5rem}
+.case .split figure:last-child{margin-bottom:0}
+.split:last-child{margin-bottom:0}
+@media (min-width:760px){
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:3rem;align-items:start}
+  .case .split figure{margin:0}
+  .split .words p:last-child{margin-bottom:0}
+}
+.tabs a:focus-visible,.case header .section:focus-visible{outline:.125rem solid var(--ink);outline-offset:var(--s1)}
+/* the walkthrough, on one pane of the Work cards' glass (work.js draws it). The pane reaches past the reading
+   column by its own padding, so the text and the phone inside still line up with everything below */
+body.case{background:transparent}                 /* lets the glass canvas, which sits behind, show */
+html:has(body.case){overflow-x:clip}              /* the canvas is a full window wide */
+.walkthrough{--bleed:min(2rem,var(--edge) - .5rem);position:relative;margin:clamp(1.5rem,8vh - 2.5rem,3rem) calc(-1 * var(--bleed)) 2rem;padding:.5rem var(--bleed);border-radius:2.5rem}
+#glass{position:absolute;z-index:-1;top:-5rem;left:50%;width:100vw;height:calc(100% + 10rem);transform:translateX(-50%);pointer-events:none}
+.no-gl .walkthrough{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 .0625rem rgba(255,255,255,.8)}
+.preview{display:block;position:relative;border:0;width:100%;height:42rem;pointer-events:none}   /* watch-only: scrolling passes straight over it */
+.preview.board{height:28.5625rem}   /* the chess preview's own height, so the page doesn't jump as it loads */
+@media (max-width:600px){.preview.board{height:39.625rem}}
+/* a clear sheet over the walkthrough: the pointer never reaches inside, so nothing in there can be scrolled or tapped */
+.walkthrough::after{content:"";position:absolute;inset:0;z-index:1}
+/* the preview switch: the chip's glass and lettering, above the clear sheet so it can be pressed */
+.pill{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin:1rem auto 0;padding:.25rem;border-radius:1.5rem;background:rgba(255,255,255,.28)}
+.pill.drawn{background:none}
+.pill>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pill g{transition:transform .45s var(--ease-out)}
+.pill button{position:relative;height:2.25rem;padding-inline:1.25rem;border:0;border-radius:1.25rem;background:none;font:400 .75rem/1 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--meta);cursor:pointer;transition:color .2s}
+.pill:not(.drawn) button[aria-pressed=true]{background:rgba(255,255,255,.8)}
+.pill button::after{content:"";position:absolute;inset:-.25rem 0}   /* a 44px target */
+.pill button[aria-pressed=true],.pill button:hover{color:var(--ink)}
+.pill button:focus-visible{outline:.125rem solid var(--ink)}
+@media(prefers-reduced-motion:reduce){.pill g{transition:none}}
+/* pause and play for the walkthrough, above the clear sheet so it can be pressed */
+.hold{position:relative;z-index:2;display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:0 0 .25rem auto;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);color:var(--ink);cursor:pointer}
+.hold.drawn{background:none}
+.hold{margin-left:0;margin-right:auto}   /* no room beside the screen (phones): its own row under it */
+.hold.beside{position:absolute;margin:0}
+.hold.corner{left:.75rem;bottom:.75rem}
+.hold>.pane{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hold .ico{position:relative;width:.875rem;height:.875rem;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+/* it fades in once placed, grows under the pointer, gives under the press, and the two icons turn into each other */
+.hold{opacity:0;transition:opacity .5s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.hold.beside{opacity:1}
+.hold:hover{transform:scale(1.08)}
+.hold:active{transform:scale(.9);transition-duration:.1s}
+.hold .ico path{transform-origin:6px 6px;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.hold .i-play{opacity:0;transform:rotate(-90deg) scale(.4)}
+.hold.paused .i-play{opacity:1;transform:none}
+.hold.paused .i-pause{opacity:0;transform:rotate(90deg) scale(.4)}
+@media (prefers-reduced-motion:reduce){.hold,.hold .ico path{transition:none}.hold:hover,.hold:active{transform:none}}
+.hold:focus-visible{outline:.125rem solid var(--ink);outline-offset:.125rem}
+/* the first calculator: three flat screens in a row, one above another on a phone */
+.case .v1{margin:2rem 0 0}
+.v1>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:start}
+.v1 img{display:block;width:100%;height:auto;aspect-ratio:640/606;object-fit:contain;object-position:top;background:#F4F4F4;border-radius:1rem}
+@media (max-width:599px){.v1>div{grid-template-columns:minmax(0,18rem);justify-content:center}}
+/* single pictures from the store, on their own pane */
+.case .shot{margin:2rem auto;max-width:20rem}
+.shot img{display:block;width:100%;height:auto;border-radius:1rem;background:#fff}
+.shot.chart img{box-sizing:border-box;padding:1.25rem 1rem;background:#F4F4F4}
+.glaze{position:relative;padding:.4375rem;border-radius:1.5rem;background:rgba(255,255,255,.3)}
+.glaze.drawn{background:none}
+.glaze>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.glaze>img{position:relative}
+/* diagrams: glass tiles joined by arrows, as real text */
+/* a flow: one pane of the same glass, its steps strung on a line */
+.case .flow{margin:2rem 0 0}
+.flow .glaze{width:100%}
+.flow ol{position:relative;list-style:none;margin:0;padding:1.375rem 1.25rem;display:grid}
+.flow li{position:relative;padding:0 0 1.5rem 2rem}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:0;top:.1875rem;width:.875rem;height:.875rem;border-radius:50%;background:#fff;box-shadow:0 0 0 .0625rem rgba(17,17,16,.22)}
+.flow li::after{content:"";position:absolute;left:.40625rem;top:1.375rem;bottom:.25rem;width:.0625rem;background:rgba(17,17,16,.18)}
+.flow li:last-child::after{display:none}
+/* the longer the wait, the more is said: each dot fills a little further */
+.flow.steps li:nth-child(2)::before{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%)}
+.flow.steps li:nth-child(3)::before{background:var(--ink)}
+.flow b{display:block;font:400 .75rem/1.6 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
+.flow span{display:block;margin-top:.125rem;font-size:.9375rem;line-height:1.4;text-wrap:balance}
+@media (min-width:37.5rem){
+  .flow ol{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:1.25rem;padding:1.5rem 1.5rem 1.625rem}
+  .flow li{padding:1.875rem 0 0}
+  .flow li::before{top:0}
+  .flow li::after{left:1.375rem;right:-.75rem;top:.4375rem;bottom:auto;width:auto;height:.0625rem}
+}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem;margin-top:2rem}
+.boards figure{margin:0}
+.boards .glaze img{display:block;width:100%;height:auto;border-radius:0}
+.case .says{margin:1rem 0 0;width:100%;text-align:center;font-size:.9375rem;line-height:1.4}
+.says b{display:block;font:400 .75rem/1.8 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--meta)}
+.case .boards-note{margin-top:1.25rem;text-align:center;font:400 .8125rem/1.5 "JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;color:var(--meta)}
+/* out to the live project: the address is heavier, with the LinkedIn arrow raised like the site's exponents */
+.case .full{margin:3.5rem 0 0;padding-top:1.5rem;border-top:.0625rem solid rgba(17,17,16,.16);text-align:center}
+.full a{display:inline-flex;align-items:flex-start;gap:.25rem}
+/* a step heavier than the sentence, thick on hover; the bold width is reserved so nothing shifts */
+.full strong{display:inline-flex;flex-direction:column;align-items:flex-start;font-weight:450;transition:font-weight .1s var(--ease-out)}
+.full strong::after{content:attr(data-t);height:0;overflow:hidden;visibility:hidden;font-weight:600}
+.full a:hover strong,.full a:focus-visible strong{font-weight:600}
+.full svg{width:.6875rem;height:.6875rem;margin-top:.4em;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.full a:hover svg,.full a:focus-visible svg{animation:point .8s cubic-bezier(.45,0,.2,1) infinite}   /* the keyframes live in contact.css */
+.full a:focus-visible{outline:.125rem solid var(--ink);outline-offset:var(--s1)}
