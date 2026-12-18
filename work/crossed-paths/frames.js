@@ -9,9 +9,9 @@ const squircle=(x,y,w,h,r,k=.5)=>{   // k = 2/n: .5 is the Work cards' corner; h
   return 'M'+P.join('L')+'Z';};
 const NS='http://www.w3.org/2000/svg';
 const el=(name,attrs,parent)=>{const n=document.createElementNS(NS,name);for(const k in attrs)n.setAttribute(k,attrs[k]);parent.appendChild(n);return n;};
-// the masthead chip and the pause button: the same glass, pill-shaped, with squircle ends
-document.querySelectorAll('.chip,.hold').forEach(chip=>{
-  if(chip.classList.contains('chip')){const label=document.createElement('span');label.textContent=chip.textContent;chip.textContent='';chip.append(label);}
+// the masthead chip: the same glass as the cards, pill-shaped, with squircle ends
+document.querySelectorAll('.chip').forEach(chip=>{
+  {const label=document.createElement('span');label.textContent=chip.textContent;chip.textContent='';chip.append(label);}
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');svg.setAttribute('class','pane');
   const body=el('path',{fill:'#fff','fill-opacity':.28},svg),edge=el('path',{fill:'none',stroke:'#111110','stroke-opacity':.05,'stroke-width':1},svg),
     rim=el('path',{fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-width':1},svg);   // quieter than a button: it's a label

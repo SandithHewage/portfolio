@@ -13,6 +13,7 @@
 html,body{overflow:hidden;background:transparent}
 body{font:300 1rem/1.6 "Inter Variable",Inter,system-ui,sans-serif;color:#111110;-webkit-font-smoothing:antialiased}
 #flow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center;padding:1.5rem 0}
+html:not(.ready) #flow{visibility:hidden}   /* shown once it has fitted itself, so it never jumps into place */
 li{font-family:"JetBrains Mono Variable","JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
 h2{font-weight:300;font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;margin:-.15em 0 .75rem;min-height:2.3em;display:flex;align-items:flex-start;text-wrap:balance}
 #say{color:#111110;height:4.8em;text-wrap:pretty}
@@ -39,7 +40,6 @@ li.on i{width:2.625rem;height:2px;background:#6E6A66}
   h2{font-size:1.375rem;justify-content:center;align-items:center;margin:.5rem 0}
   ol{display:none}
 }
-.tight #stage{margin-bottom:2.75rem}   /* space under the screen for the pause button */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -51,7 +51,7 @@ li.on i{width:2.625rem;height:2px;background:#6E6A66}
     <ol id="steps"></ol>
   </div>
   <div id="stage">
-    <div class="frame" data-anchor>
+    <div class="frame">
       <div id="phone" data-screen>
         <div id="screen">
           <iframe id="app" title="Size Assistant walkthrough" tabindex="-1" inert></iframe>
@@ -265,20 +265,8 @@ if (document.fonts) document.fonts.ready.then(fit)
 chapter(0)
 $('title').textContent = 'Which size should I get?'
 fit()
-// the page around us can hold the walkthrough: the script waits, and looping CSS stops with it
-function freeze(on) {
-  const docs = [document]
-  document.querySelectorAll('iframe').forEach((f) => { if (f.contentDocument) docs.push(f.contentDocument) })
-  docs.forEach((d) => {
-    let s = d.getElementById('held')
-    if (!s) { s = d.createElement('style'); s.id = 'held'; (d.head || d.documentElement).append(s) }
-    s.textContent = on ? '*,*::before,*::after{animation-play-state:paused!important}' : ''
-  })
-}
-window.setPaused = (on) => {
-  paused = on; freeze(on)
-}
+document.documentElement.classList.add('ready')
 </script>
-<script src="/work/crossed-paths/frames.js?v=11"></script>
+<script src="/work/crossed-paths/frames.js?v=12"></script>
 </body>
 </html>

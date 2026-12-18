@@ -1,28 +1,4 @@
-// case study pages: section tabs, and the walkthrough's pause button
-const hold=document.querySelector('.hold');
-if(hold){
-  const view=document.querySelector('.walkthrough .preview'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paused=calm;
-  const send=()=>view.contentWindow.setPaused?.(paused);
-  const label=()=>{hold.setAttribute('aria-label',(paused?'Play':'Pause')+' walkthrough');hold.classList.toggle('paused',paused);};
-  hold.addEventListener('click',()=>{paused=!paused;label();send();});
-  view.addEventListener('load',send);label();
-  // bottom left, level with the foot of whatever the preview marks as its screen. Where the screen
-  // nearly fills the pane (narrow phones) it goes just under the screen's left corner instead
-  const place=()=>{if(hold.classList.contains('corner')){hold.classList.add('beside');return;}
-    const doc=view.contentDocument,art=doc?.querySelector('[data-anchor]');if(!art||!art.offsetHeight)return;
-    let x=view.offsetLeft,y=view.offsetTop;for(let e=art;e;e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop;}
-    const room=x>=hold.offsetWidth+8;
-    if(doc.documentElement.classList.contains('tight')===room){doc.documentElement.classList.toggle('tight',!room);view.contentWindow.fit?.();}
-    hold.classList.add('beside');
-    hold.style.left=(room?Math.min(view.offsetLeft,x-hold.offsetWidth-4):x)+'px';
-    hold.style.top=y+art.offsetHeight+(room?-hold.offsetHeight:6)+'px';};
-  const soon=()=>requestAnimationFrame(place);
-  new ResizeObserver(soon).observe(view);
-  view.addEventListener('load',soon);addEventListener('load',soon);document.fonts&&document.fonts.ready.then(soon);soon();
-  // choosing another mode plays it, unless motion is off (then the preview jumps to its result)
-  document.querySelector('.pill')?.addEventListener('pick',()=>{if(calm)return;paused=false;label();send();});
-}
+// case study pages: section tabs
 // mark the tab for the section being read; a clicked tab stays marked until you scroll yourself
 const bar=document.querySelector('.tabs'),tabs=[...bar.children],secs=tabs.map(a=>document.querySelector(a.hash));
 let cur,held=null;

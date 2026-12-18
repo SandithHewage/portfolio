@@ -73,13 +73,11 @@ const canHover=matchMedia('(hover: hover)').matches;   // a tap must not leave a
 addEventListener('pointermove',e=>{mouse[0]=ripples||local?e.clientX:e.pageX;mouse[1]=ripples||local?e.clientY:e.pageY;if(hov.some(v=>v>0))moved=true;if(still)draw(0);},{passive:true});
 // phones have no cursor: the light travels as you scroll, tilt or drag a finger, and every card catches it
 if(!canHover&&!still){
-  let tilt=[0,0],finger=null,base;
+  let tilt=[0,0],base;   // the light follows scrolling and, where the phone shares it, tilt. Touching does nothing
   const light=()=>{const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),
-      x=finger?finger[0]:innerWidth*(.1+.8*p+tilt[0]*.6), y=finger?finger[1]:innerHeight*(.2+.55*p+tilt[1]*.35), page=!(ripples||local);
+      x=innerWidth*(.1+.8*p+tilt[0]*.6), y=innerHeight*(.2+.55*p+tilt[1]*.35), page=!(ripples||local);
     mouse[0]=x+(page?scrollX:0);mouse[1]=y+(page?scrollY:0);moved=true;};
   addEventListener('scroll',light,{passive:true});addEventListener('resize',light);
-  ['touchstart','touchmove'].forEach(k=>addEventListener(k,e=>{finger=[e.touches[0].clientX,e.touches[0].clientY];light();},{passive:true}));
-  ['touchend','touchcancel'].forEach(k=>addEventListener(k,()=>{finger=null;light();},{passive:true}));
   addEventListener('deviceorientation',e=>{if(e.gamma===null)return;base??={g:e.gamma,b:e.beta};
     base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;
     tilt=[Math.max(-1,Math.min(1,(e.gamma-base.g)/20)),Math.max(-1,Math.min(1,(e.beta-base.b)/20))];light();});

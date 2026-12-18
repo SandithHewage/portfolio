@@ -60,7 +60,7 @@ li.on{color:#111110}
 li.on i{width:2.625rem;height:2px;background:#6E6A66}
 #stage{display:flex;flex-direction:column;align-items:center;gap:.75rem}
 @media(max-width:600px){
-  #flow{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:1rem 0 3.75rem;text-align:center}   /* room for the pause button in the corner */
+  #flow{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:1rem 0 1.25rem;text-align:center}   /* room for the pause button in the corner */
   .text{display:contents}
   #stage{order:-2}
   .text{height:auto}
@@ -81,7 +81,7 @@ li.on i{width:2.625rem;height:2px;background:#6E6A66}
     <div id="tutor"><div id="bubble"><div><span id="who">Tutor</span><span id="line"></span></div><span id="yes" hidden>Yes</span></div></div>
   </div>
   <div id="stage">
-    <div class="glaze" data-anchor><div id="board" data-screen data-square role="img" aria-label="A chess position where White’s knight can attack Black’s king and rook at once"></div></div>
+    <div class="glaze"><div id="board" data-screen data-square role="img" aria-label="A chess position where White’s knight can attack Black’s king and rook at once"></div></div>
     <p id="note">A recreation with a demo position</p>
   </div>
 </div>
@@ -194,21 +194,7 @@ fit()
 ;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>{fit();$('flow').classList.add('in')}))
 // with motion off, show the direct hint as a still picture
 if(calm){board.classList.add('set','playing');chapter(3);glow('d5','e8','a8');speak('Your knight can reach a square that hits both the king and the rook.');started=true}
-// the page around us can hold the walkthrough: the script waits, and looping CSS stops with it
-function freeze(on) {
-  const docs = [document]
-  document.querySelectorAll('iframe').forEach((f) => { if (f.contentDocument) docs.push(f.contentDocument) })
-  docs.forEach((d) => {
-    let s = d.getElementById('held')
-    if (!s) { s = d.createElement('style'); s.id = 'held'; (d.head || d.documentElement).append(s) }
-    s.textContent = on ? '*,*::before,*::after{animation-play-state:paused!important}' : ''
-  })
-}
-window.setPaused = (on) => {
-  paused = on; freeze(on)
-  if (!on && started && !run) start()   // motion was off: it has only shown a still so far
-}
 </script>
-<script src="/work/crossed-paths/frames.js?v=11"></script>
+<script src="/work/crossed-paths/frames.js?v=12"></script>
 </body>
 </html>

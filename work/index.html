@@ -46,7 +46,7 @@
   <footer>© 2026</footer>
 </div>
 <script src="/contact.js?v=28"></script>
-<script src="/work/work.js?v=33"></script>
+<script src="/work/work.js?v=34"></script>
 <script>
 // case study screens: lean with the pointer, or on touch screens stay in colour and follow the phone's tilt
 document.querySelectorAll('.peek').forEach(peek=>{
@@ -80,7 +80,9 @@ document.querySelectorAll('.peek').forEach(peek=>{
 (async()=>{
   const c=document.querySelector('.knight'), card=c.closest('.card'), ctx=c.getContext('2d'),
     still=matchMedia('(prefers-reduced-motion: reduce)').matches,
-    ready=await new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true})),
+    ready=await new Promise(r=>{   // after the page has settled, or sooner if someone reaches for the card
+      const go=()=>{clearTimeout(t);r();}, t=setTimeout(()=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}),4000);
+      ['pointerenter','focusin','touchstart'].forEach(k=>card.addEventListener(k,go,{once:true,passive:true}));}),
     sheet=await (await fetch('/work/ystem/knight-turn.webp?v=7')).blob(),
     frames=await Promise.all(Array.from({length:24},(_,i)=>createImageBitmap(sheet,i*360,0,360,470)));
   let at=0, last=0, running=false, shown=-1;

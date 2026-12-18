@@ -1,9 +1,28 @@
-# Big files that rarely change: cached for a year. Bump the ?v= number in the HTML / fonts.css when one changes.
-/fonts/inter.woff2
-  Cache-Control: public, max-age=31536000, immutable
-/fonts/mono.woff2
+# Images, fonts and built assets never change under the same address: cached for a year.
+# (A picture that changes gets a new ?v= number in the HTML.)
+/og.png
   Cache-Control: public, max-age=31536000, immutable
 /mazzy-rig.js
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/knight.webp
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/knight-on.webp
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/knight-turn.webp
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/board-answer.svg
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/board-question.svg
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/work/scabs/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/work/crossed-paths/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/work/crossed-paths/preview/app/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/work/ystem/preview/pieces/*
   Cache-Control: public, max-age=31536000, immutable
 
 # one address for the résumé in search results

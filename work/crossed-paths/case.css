@@ -83,7 +83,7 @@ html:has(body.case){overflow-x:clip}              /* the canvas is a full window
 .no-gl .walkthrough{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 .0625rem rgba(255,255,255,.8)}
 .preview{display:block;position:relative;border:0;width:100%;height:42rem;pointer-events:none}   /* watch-only: scrolling passes straight over it */
 .preview.board{height:28.5625rem}   /* the chess preview's own height, so the page doesn't jump as it loads */
-@media (max-width:600px){.preview.board{height:39.625rem}}
+@media (max-width:600px){.preview.board{height:37.125rem}}
 /* a clear sheet over the walkthrough: the pointer never reaches inside, so nothing in there can be scrolled or tapped */
 .walkthrough::after{content:"";position:absolute;inset:0;z-index:1}
 /* the preview switch: the chip's glass and lettering, above the clear sheet so it can be pressed */
@@ -97,25 +97,6 @@ html:has(body.case){overflow-x:clip}              /* the canvas is a full window
 .pill button[aria-pressed=true],.pill button:hover{color:var(--ink)}
 .pill button:focus-visible{outline:.125rem solid var(--ink)}
 @media(prefers-reduced-motion:reduce){.pill g{transition:none}}
-/* pause and play for the walkthrough, above the clear sheet so it can be pressed */
-.hold{position:relative;z-index:2;display:grid;place-items:center;width:2.75rem;height:2.75rem;margin:0 0 .25rem auto;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);color:var(--ink);cursor:pointer}
-.hold.drawn{background:none}
-.hold{margin-left:0;margin-right:auto}   /* no room beside the screen (phones): its own row under it */
-.hold.beside{position:absolute;margin:0}
-.hold.corner{left:.75rem;bottom:.75rem}
-.hold>.pane{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.hold .ico{position:relative;width:.875rem;height:.875rem;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
-/* it fades in once placed, grows under the pointer, gives under the press, and the two icons turn into each other */
-.hold{opacity:0;transition:opacity .5s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
-.hold.beside{opacity:1}
-.hold:hover{transform:scale(1.08)}
-.hold:active{transform:scale(.9);transition-duration:.1s}
-.hold .ico path{transform-origin:6px 6px;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
-.hold .i-play{opacity:0;transform:rotate(-90deg) scale(.4)}
-.hold.paused .i-play{opacity:1;transform:none}
-.hold.paused .i-pause{opacity:0;transform:rotate(90deg) scale(.4)}
-@media (prefers-reduced-motion:reduce){.hold,.hold .ico path{transition:none}.hold:hover,.hold:active{transform:none}}
-.hold:focus-visible{outline:.125rem solid var(--ink);outline-offset:.125rem}
 /* the first calculator: three flat screens in a row, one above another on a phone */
 .case .v1{margin:2rem 0 0}
 .v1>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:start}
