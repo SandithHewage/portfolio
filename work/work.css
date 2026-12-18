@@ -83,10 +83,10 @@ html:has(body.work){overscroll-behavior:none}   /* no rubber-band bounce: the ca
 .card:hover .spec rect,.card:focus-within .spec rect,.card.on .spec rect{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){.spec .measures rect{animation:none!important}}
 /* touch screens: the screens are always .on, and the phone's tilt drives --x and --y */
-@media (hover:none){.card.on .stack{transform:rotateX(calc(3deg - var(--y) * 10deg)) rotateY(calc(-5deg + var(--x) * 18deg));transition-duration:.15s}}
+@media (hover:none){.card.on .stack{transform:rotateX(calc(3deg - var(--y) * 10deg)) rotateY(calc(-5deg + var(--x) * 18deg));transition:none;will-change:transform}}
 /* parallax: the front screen travels further than the two behind it, which drift the other way */
 @media (hover:none) and (prefers-reduced-motion:no-preference){
-  .card.on .stack img{translate:calc(var(--x) * -.5rem) calc(var(--y) * -.35rem);transition:translate .15s linear,filter .3s,opacity .3s,transform .5s}
+  .card.on .stack img{translate:calc(var(--x) * -.5rem) calc(var(--y) * -.35rem);transition:filter .3s,opacity .3s,transform .5s;will-change:translate}
   .card.on .stack .m{translate:calc(var(--x) * .8rem) calc(var(--y) * .7rem)}
 }
 /* touch screens: a tap presses the whole card in, not just its title */

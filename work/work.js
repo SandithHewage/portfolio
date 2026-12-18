@@ -72,18 +72,24 @@ const mouse=[-1e4,-1e4],hov=new Float32Array(N),box=new Float32Array(N*4);let la
 const canHover=matchMedia('(hover: hover)').matches;   // a tap must not leave a card stuck in its hover state
 addEventListener('pointermove',e=>{mouse[0]=ripples||local?e.clientX:e.pageX;mouse[1]=ripples||local?e.clientY:e.pageY;if(hov.some(v=>v>0))moved=true;if(still)draw(0);},{passive:true});
 // phones have no cursor: the light travels as you scroll, tilt or drag a finger, and every card catches it
+let aim=null,at=null,tick=0;   // phones: where the light is heading, and where it is now (screen coordinates)
 if(!canHover&&!still){
   let tilt=[0,0],base;   // the light follows scrolling and, where the phone shares it, tilt. Touching does nothing
-  const light=()=>{const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),
-      x=innerWidth*(.1+.8*p+tilt[0]*.6), y=innerHeight*(.2+.55*p+tilt[1]*.35), page=!(ripples||local);
-    mouse[0]=x+(page?scrollX:0);mouse[1]=y+(page?scrollY:0);moved=true;};
+  const light=()=>{const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    aim=[innerWidth*(.1+.8*p+tilt[0]*.6),innerHeight*(.2+.55*p+tilt[1]*.35)];at??=aim.slice();};
   addEventListener('scroll',light,{passive:true});addEventListener('resize',light);
   addEventListener('deviceorientation',e=>{if(e.gamma===null)return;base??={g:e.gamma,b:e.beta};
     base.g+=(e.gamma-base.g)*.01;base.b+=(e.beta-base.b)*.01;
-    tilt=[Math.max(-1,Math.min(1,(e.gamma-base.g)/20)),Math.max(-1,Math.min(1,(e.beta-base.b)/20))];light();});
+    tilt=[Math.max(-1,Math.min(1,(e.gamma-base.g)/20)),Math.max(-1,Math.min(1,(e.beta-base.b)/20))];light();},{passive:true});
   light();
 }
+const glide=ms=>{   // closes part of the gap every frame: scroll steps and sensor noise become one steady drift
+  if(!aim)return;const k=1-Math.exp(-Math.min(64,ms-(tick||ms))/140);tick=ms;
+  const page=!(ripples||local);at[0]+=(aim[0]-at[0])*k;at[1]+=(aim[1]-at[1])*k;
+  mouse[0]=at[0]+(page?scrollX:0);mouse[1]=at[1]+(page?scrollY:0);
+  if(Math.abs(aim[0]-at[0])+Math.abs(aim[1]-at[1])>.05)moved=true;};   // idle when it has arrived, so the page isn't redrawn for nothing
 const draw=ms=>{
+  glide(ms);
   // only redraw when something changed: new ripples, a hover easing, or the cards moving
   let dirty=lastField<0||moved;moved=false;
   if(lastField<0||(ripples&&ripples.frame!==seen)){paint();lastField=ms;seen=ripples&&ripples.frame;dirty=true;}
@@ -95,7 +101,7 @@ const draw=ms=>{
   gl.drawArrays(gl.TRIANGLES,0,3);}
   if(!still)requestAnimationFrame(draw);};
 const redraw=()=>{lastField=-1;if(still)draw(0);};
-addEventListener('resize',()=>{size();redraw();});addEventListener('scroll',redraw,{passive:true});
+addEventListener('resize',()=>{size();redraw();});addEventListener('scroll',()=>{if(still)redraw();},{passive:true});   // otherwise the frame loop already follows the page
 if(local)new ResizeObserver(()=>{size();redraw();}).observe(canvas);
 size();draw(0);document.fonts&&document.fonts.ready.then(redraw);
 })();

@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css?v=26">
 <link rel="stylesheet" href="/contact.css?v=30">
 <link rel="stylesheet" href="/page.css?v=36">
-<link rel="stylesheet" href="/work/work.css?v=64">
+<link rel="stylesheet" href="/work/work.css?v=66">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","url":"https://sandith.com/work/","name":"UX Design Case Studies","description":"UX design case studies by Sandith Hewage: a sizing assistant for Scabs, a chess tutor for Y STEM and Chess, and Crossed Paths, a UC San Diego app.","author":{"@type":"Person","@id":"https://sandith.com/#person","name":"Sandith Hewage","url":"https://sandith.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Scabs Size Assistant","url":"https://sandith.com/work/scabs/"},{"@type":"ListItem","position":2,"name":"Y STEM Chess Tutor","url":"https://sandith.com/work/ystem/"},{"@type":"ListItem","position":3,"name":"Crossed Paths","url":"https://sandith.com/work/crossed-paths/"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sandith.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://sandith.com/work/"}]}]}</script>
 </head>
 <body class="work">
@@ -46,7 +46,7 @@
   <footer>© 2026</footer>
 </div>
 <script src="/contact.js?v=28"></script>
-<script src="/work/work.js?v=34"></script>
+<script src="/work/work.js?v=36"></script>
 <script>
 // case study screens: lean with the pointer, or on touch screens stay in colour and follow the phone's tilt
 document.querySelectorAll('.peek').forEach(peek=>{
@@ -62,7 +62,11 @@ document.querySelectorAll('.peek').forEach(peek=>{
   if(still) return;
   // parallax with three sources: scrolling, a finger on the card, and tilt where the phone shares it without asking
   const clamp=v=>Math.max(-1,Math.min(1,v)), from={scroll:[0,0],finger:[0,0],tilt:[0,0]},
-    move=(k,x,y)=>{from[k]=[x,y]; const v=Object.values(from); set(clamp(v.reduce((a,b)=>a+b[0],0)),clamp(v.reduce((a,b)=>a+b[1],0)));};
+    cur=[0,0], aim=[0,0], st={run:0,t:0},
+    glide=t=>{const dt=Math.min(64,t-(st.t||t));st.t=t;const k=1-Math.exp(-dt/140);   // every frame it covers part of the gap, so scroll steps and sensor noise never show as jumps
+      cur[0]+=(aim[0]-cur[0])*k;cur[1]+=(aim[1]-cur[1])*k;set(cur[0],cur[1]);
+      if(Math.abs(aim[0]-cur[0])+Math.abs(aim[1]-cur[1])>.002)st.run=requestAnimationFrame(glide);else{st.run=0;st.t=0;}},
+    move=(k,x,y)=>{from[k]=[x,y]; const v=Object.values(from); aim[0]=clamp(v.reduce((a,b)=>a+b[0],0));aim[1]=clamp(v.reduce((a,b)=>a+b[1],0)); if(!st.run)st.run=requestAnimationFrame(glide);};
   const scrolled=()=>{const r=card.getBoundingClientRect(),p=clamp((r.top+r.height/2-innerHeight/2)/(innerHeight/2));move('scroll',p*.7,p);};
   addEventListener('scroll',scrolled,{passive:true}); addEventListener('resize',scrolled); scrolled();
   card.addEventListener('touchmove',e=>{const r=card.getBoundingClientRect(),t=e.touches[0];move('finger',clamp((t.clientX-r.left)/r.width*2-1),clamp((t.clientY-r.top)/r.height*2-1)*.5);},{passive:true});
